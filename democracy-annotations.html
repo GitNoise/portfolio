@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Annotating 80 years of European democracy – Patrick Wojda</title>
+    <meta
+      name="description"
+      content="Case study: automating chart annotations on V-Dem's Liberal Democracy Index with editorial rules, not one-off prompts."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Annotating 80 years of European democracy" />
+    <meta
+      property="og:description"
+      content="Automating chart annotations on V-Dem democracy data with editorial rules, not one-off prompts."
+    />
+    <meta
+      property="og:image"
+      content="https://gitnoise.github.io/portfolio/assets/democracydashboard.jpg"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23e2216a'/><text x='16' y='22.5' font-family='system-ui,-apple-system,sans-serif' font-size='18' font-weight='800' fill='%23fff' text-anchor='middle' letter-spacing='-1'>pw</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&family=Fragment+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="case.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="index.html" class="mark">Patrick Wojda</a>
+        <a href="index.html#work">← All work</a>
+      </header>
+
+      <main>
+        <div class="case-head">
+          <div class="case-meta">
+            <span class="tag">Case study</span> · Personal · V-Dem · Svelte · D3
+          </div>
+          <h1>Annotating 80 years of European democracy</h1>
+          <p class="case-lead">
+            I love annotations, and I love democracy... so I tried automating
+            the annotations on 80 years of democracy data, for every European
+            country V-Dem covers.
+          </p>
+          <div class="case-links">
+            <a
+              href="https://gitnoise.github.io/europe-democracy-dashboard/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View the dashboard →</a
+            >
+          </div>
+        </div>
+
+        <figure>
+          <img
+            src="assets/democracydashboard.jpg"
+            alt="Hungary's Liberal Democracy Index over time, with the governing parties shaded and annotations marking the main changes"
+          />
+          <figcaption>
+            Hungary's Liberal Democracy Index, governing parties shaded
+          </figcaption>
+        </figure>
+
+        <article class="case-body">
+          <h2>The question</h2>
+          <p>
+            The elections in Serbia and Hungary got me curious. I wanted to see
+            who was in charge when democracy rose or fell.
+          </p>
+          <p>
+            I used the Liberal Democracy Index from V-Dem (Varieties of
+            Democracy). Luckily for me, V-Dem publishes an uncertainty range for
+            every score, and that helped me tell meaningful changes from noise.
+            Every annotation has a source, so you can trace where the
+            information came from.
+          </p>
+
+          <h2>Rules, not one-offs</h2>
+          <p>
+            LLMs have def made it easier to annotate charts, but they still
+            think in one-offs. To automate annotation you need editorial rules...
+            rules for what deserves a note, rules for placement, rules for
+            content, and an actual idea of what you want to tell.
+          </p>
+          <p>
+            When I annotate a chart I look for highs and lows, sudden changes,
+            trends, outliers, context and whatever is driving a change (pretty
+            much what I did at Spotify). An LLM can help you find points and
+            ranges, but it finds a lot of them. You need a method for finding
+            the signal in the noise.
+          </p>
+
+          <h2>More editor than engineer</h2>
+          <p>
+            Before LLMs I'd research, explore and sketch, then build a
+            visualisation bit by bit from the smallest pieces. This time I had a
+            pretty good idea of what I wanted, so I generated a skeleton and
+            iterated from there.
+          </p>
+          <ol>
+            <li>Spot something odd.</li>
+            <li>Investigate and understand why.</li>
+            <li>Fix it, and codify the fix as a rule.</li>
+          </ol>
+          <p>
+            I felt more like an editor than an engineer on this project. Now I
+            know what it must have felt like to edit me!
+          </p>
+
+          <h2>Three surprises, three rules</h2>
+          <div class="finding">
+            <h3>Belgium, 1960</h3>
+            <p>
+              Belgium jumped in 1960 and I had no idea why. Breaking down the
+              index showed almost all of the change came from one component,
+              "elected officials", where V-Dem's coding of the king's role in
+              government changed. I'd never have guessed.
+            </p>
+            <p class="rule">Rule</p>
+            <p>Every detected change gets broken down into its components.</p>
+          </div>
+          <div class="finding">
+            <h3>Croatia</h3>
+            <p>
+              Croatia's democracy seemed to improve before its government was
+              voted out. Turns out V-Dem's scores describe the end of each year,
+              not the start as I'd assumed.
+            </p>
+            <p class="rule">Rule</p>
+            <p>Each score sits at the end of its year.</p>
+          </div>
+          <div class="finding">
+            <h3>Türkiye</h3>
+            <p>
+              Türkiye's notes kept crossing around its three coups. A few
+              label-placement rules fixed it.
+            </p>
+            <p class="rule">Rule</p>
+            <p>Each coup becomes one period with one note.</p>
+          </div>
+
+          <h2>Exploring, not explaining</h2>
+          <p>
+            I really enjoyed toggling between countries and reading the charts.
+            There's a lot going on out there that I had no idea about! For me,
+            dataviz is often more about exploring than explaining, and that's
+            where a lot of the fun is.
+          </p>
+        </article>
+
+        <footer class="case-foot">
+          <a href="index.html#work">← All work</a>
+          <a href="mailto:patwo.infodesign@proton.me">Working on data like this? Email me</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

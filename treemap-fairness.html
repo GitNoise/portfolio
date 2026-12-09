@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Making nested treemaps fair(er) – Patrick Wojda</title>
+    <meta
+      name="description"
+      content="Case study: redesigning Datastory's treemap so countries with the same population get the same area, from a 212% gap in other libraries to 6%."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Making nested treemaps fair(er)" />
+    <meta
+      property="og:description"
+      content="Same population, not the same size. How a measuring tool, generated design variants and adversarial data brought the gap down to 6%."
+    />
+    <meta
+      property="og:image"
+      content="https://gitnoise.github.io/portfolio/assets/treemap/slide-03.jpg"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23e2216a'/><text x='16' y='22.5' font-family='system-ui,-apple-system,sans-serif' font-size='18' font-weight='800' fill='%23fff' text-anchor='middle' letter-spacing='-1'>pw</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&family=Fragment+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="case.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="index.html" class="mark">Patrick Wojda</a>
+        <a href="index.html#work">← All work</a>
+      </header>
+
+      <main>
+        <div class="case-head">
+          <div class="case-meta">
+            <span class="tag">Case study</span> · Datastory · chart library ·
+            design process
+          </div>
+          <h1>Making nested treemaps fair(er)</h1>
+          <p class="case-lead">
+            Thailand (71.7M), Tanzania (68.6M) and the UK (69.3M) have almost
+            the same population. So in a treemap they should get the same
+            area... right?
+          </p>
+        </div>
+
+        <div class="fig-pair">
+          <figure>
+            <img
+              src="assets/treemap/slide-01.jpg"
+              alt="The D3 nested treemap example with Thailand, Tanzania and the UK highlighted. Reshaped to the same width, the UK's tile is a thin strip next to the other two."
+              width="799"
+              height="1000"
+            />
+            <figcaption>Before · the D3 nested treemap example</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/treemap/slide-03.jpg"
+              alt="Datastory's redesigned treemap on the same data. Reshaped to the same width, the three countries' tiles are almost the same size."
+              width="799"
+              height="1000"
+            />
+            <figcaption>After · our treemap, same data and test</figcaption>
+          </figure>
+        </div>
+
+        <article class="case-body">
+          <h2>Where the area goes</h2>
+          <p>
+            Without groups they kinda do. Group them, and they don't. The
+            region and sub-region headings, gaps and padding eat into the tiles.
+          </p>
+          <p>
+            I ran into this while redesigning the chart library for Datastory,
+            our platform for interactive data stories, and went down the rabbit
+            hole measuring six libraries. With two levels, one country got up to
+            21% more area per person than another. With three levels, up to
+            212% more.
+          </p>
+          <p>
+            Our old treemap was somewhere in that range too. After the redesign
+            the gap is <strong>6% with all three levels</strong>, from bad(ish)
+            to the best(ish) of the bunch. And I think it still looks pretty
+            good and stays readable. It's a balancing act, you can't catch 'em
+            all!
+          </p>
+
+          <figure class="fig-slide">
+            <img
+              src="assets/treemap/slide-02.jpg"
+              alt="Dot chart of how much more area per person the most favoured country gets than the least, for six libraries and ours, with no groups, one level and two levels of grouping. The other libraries reach up to 212% with three levels. Ours stays at 0.2%, 3% and 6%."
+              width="799"
+              height="1000"
+            />
+            <figcaption>World population, 215 countries, all at 772 × 470 px</figcaption>
+          </figure>
+
+          <p>
+            Three-level treemaps might sound niche, but it's every stock market
+            map (sector, industry, company) and many budgets (department,
+            agency, programme) everywhere.
+          </p>
+
+          <h2>How I got there</h2>
+
+          <div class="finding">
+            <h3>1. Review what's already out there</h3>
+            <p>
+              First I looked at what others had done. Good treemaps, bad
+              treemaps and a few research papers. Then Claude helped me turn it
+              all into design rules, like this one... a heading never takes area
+              from the tiles.
+            </p>
+          </div>
+          <figure class="fig-slide">
+            <img
+              src="assets/treemap/slide-05.jpg"
+              alt="A heading in its own strip takes area from the tiles below it. A heading painted on top lets the tiles keep their area."
+              width="799"
+              height="1000"
+            />
+            <figcaption>Most problems are solved somewhere. Start there.</figcaption>
+          </figure>
+
+          <div class="finding">
+            <h3>2. Build a tool to measure</h3>
+            <p>
+              I needed to see and measure how far off each tile was, so I
+              generated a tool that draws every library's treemap and my
+              designs on the same data, from easy cases to very adversarial ones
+              (ragged, long and uneven).
+            </p>
+          </div>
+          <figure class="fig-slide">
+            <img
+              src="assets/treemap/slide-06.jpg"
+              alt="The measuring tool. A table of libraries A to G and Datastory, with the share of fair area each keeps at one, two and three levels."
+              width="799"
+              height="1000"
+            />
+            <figcaption>The tool, with library names hidden</figcaption>
+          </figure>
+
+          <div class="finding">
+            <h3>3. Generate many versions</h3>
+            <p>
+              From the rules I made a first version. Then Bruno Lourenco
+              (senior product design engineer at Datastory) took it into Claude
+              Design, went down his own rabbit hole and made 15+ more. Trying
+              many options is cheap now.
+            </p>
+          </div>
+          <figure class="fig-slide">
+            <img
+              src="assets/treemap/slide-07.jpg"
+              alt="Fifteen small treemap variants, labelled by heading style, strip, tab, on top or none."
+              width="869"
+              height="1000"
+            />
+            <figcaption>Redrawn, the kinds of variants we tried</figcaption>
+          </figure>
+
+          <div class="finding">
+            <h3>4. Test with the tool, and with users</h3>
+            <p>
+              The best versions went through the tool and in front of users. The
+              tool caught a few that broke on the adversarial data. On uneven
+              regions, one earlier version put the second-level headings in
+              three different places.
+            </p>
+          </div>
+
+          <div class="fig-pair">
+            <figure>
+              <img
+                src="assets/treemap/slide-08.jpg"
+                alt="An earlier version on uneven Swedish regions, where the second-level headings land in three different places."
+                width="799"
+                height="1000"
+              />
+              <figcaption>Before · headings in three places</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/treemap/slide-09.jpg"
+                alt="The refined version on the same data, where every heading sits inside its group."
+                width="799"
+                height="1000"
+              />
+              <figcaption>After · headings inside their group</figcaption>
+            </figure>
+          </div>
+
+          <div class="finding">
+            <h3>5. Fix the rule, and run it again</h3>
+            <p>
+              I designed fixes and ran the same loop until we were happy. A
+              component is only as good as its worst dataset.
+            </p>
+          </div>
+
+          <h2>How I work now</h2>
+          <p>
+            This is pretty close to how I develop and design any chart nowadays,
+            component or one-off. It doesn't break (as often) when it hits real
+            data anymore, and it's quick.
+          </p>
+        </article>
+
+        <footer class="case-foot">
+          <a href="index.html#work">← All work</a>
+          <a href="mailto:patwo.infodesign@proton.me">Working on data like this? Email me</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

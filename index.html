@@ -541,6 +541,13 @@
         letter-spacing: 0;
         color: var(--muted);
       }
+      .inline-link {
+        color: var(--red);
+        text-decoration: none;
+      }
+      .inline-link:hover {
+        text-decoration: underline;
+      }
       .client-desc {
         font-family: var(--narrow);
         font-size: var(--fs-md);
@@ -606,6 +613,9 @@
         display: flex;
         gap: 16px;
         align-items: center;
+      }
+      .also-link a + a {
+        margin-left: 20px;
       }
       .piece-foot a,
       .also-link a {
@@ -1106,6 +1116,18 @@
       }
       #work > .work-group + .also-built {
         margin-top: 32px;
+      }
+      .work-subgroup {
+        margin: var(--sp-block) 0 var(--sp-group);
+        font-family: var(--mono);
+        font-size: var(--fs-sm);
+        font-weight: 400;
+        letter-spacing: var(--ls-label);
+        text-transform: uppercase;
+        color: var(--red);
+      }
+      .work-subgroup:first-child {
+        margin-top: 0;
       }
       /* Also built strip */
       .also-built {
@@ -1825,8 +1847,8 @@
               </h1>
               <p class="hero-role">
                 Custom-built interactive tools and visual explainers for
-                newsrooms, NGOs, and research teams. I pick up where the prompt
-                session falls short: charts that have to be right, not just
+                newsrooms, NGOs, and research teams. I step in where a simple
+                prompt session fails, when charts have to be right and not just
                 look right.
               </p>
               <p class="hero-avail">
@@ -1875,7 +1897,7 @@
             Most of what I build is internal:
             <strong>custom charts, tools </strong>and
             <strong>data interfaces</strong>
-            for teams whose data has outgrown standard BI tools and a quick
+            for teams that have outgrown the usual BI tools and a quick
             prompt.
             Each project starts by working out what the data can answer, and
             where its limits are. The design follows from that.
@@ -1890,6 +1912,9 @@
               <div class="client-desc">
                 Visualisation lead. I build the chart library behind our
                 data-storytelling platform.
+                <a class="inline-link" href="treemap-fairness.html"
+                  >How we made treemaps fair →</a
+                >
               </div>
             </div>
             <div class="client">
@@ -2004,48 +2029,42 @@
                 <div class="head">
                   <span class="sq" aria-hidden="true"></span
                   ><span class="num">02</span>
-                  <h3 class="ttl">Infrastructure Security Map</h3>
+                  <h3 class="ttl">Datastory Visualisation Library</h3>
                 </div>
-                <div class="piece-meta">Omny · freelance · fixed-scope</div>
+                <div class="piece-meta">
+                  Datastory · current role · AI · configuration language
+                </div>
                 <p class="piece-body">
-                  Industrial networks are segmented into zones for safety, but
-                  most teams audit that segmentation in spreadsheets and PDF
-                  reports. The
-                  <strong>Zones and Conduits</strong> diagram inside Omny's
-                  platform turns it into a live, interactive map where assets
-                  are automatically categorised and their communication pathways
-                  visualised against the ISA/IEC 62443 standard. A
-                  <strong>custom tree layout</strong> nests multiple asset
-                  levels inside zones.
+                  The visualisation library behind Datastory's storytelling
+                  platform. It's driven by AI, so a large part of the work is a
+                  <strong>configuration language</strong> that lets AI create
+                  charts that are repeatable and <strong>on-brand</strong>, and
+                  that hold up on real data.<br /><br />
+                  One engine, many voices. Eight chart types so far, with log
+                  scales, lanes, image markers, animation, highlights and
+                  automatic labels, in light, editorial serif and dark
+                  themes.<br /><br />
+                  Every chart goes through the same loop. I review what already
+                  exists, build a tool to measure it, generate many versions and
+                  test them against the most awkward data I can find.
                 </p>
                 <div class="piece-foot">
-                  <span>Svelte · D3 · custom tree layout</span>
+                  <a href="treemap-fairness.html">How we made treemaps fair →</a>
                 </div>
               </div>
               <div class="showcase">
                 <div class="main figunit">
-                  <div class="preview-confidential">
-                    <div class="img contain on-dark preview-muted">
-                      <img
-                        src="assets/omny.png"
-                        alt="Infrastructure Security Map, Zones and Conduits diagram showing assets segmented into security zones"
-                        width="2340"
-                        height="1606"
-                        loading="lazy"
-                        class="no-lightbox"
-                      />
-                    </div>
-                    <div class="withheld withheld-overlay">
-                      <span class="wl">Confidential</span>
-                      <span class="wn"
-                        >Client work under NDA. Abstracted walkthrough of the
-                        layout strategy and interaction design available on a
-                        call.</span
-                      >
-                    </div>
+                  <div class="img contain on-dark">
+                    <img
+                      src="assets/chartlibrary.jpg"
+                      alt="One chart engine, many voices. Ten charts from the Datastory library with real data, in light, editorial serif and dark themes. A bubble scatter, a bar chart race, life expectancy lines, a beeswarm, a stacked area, a donut, stacked columns, a two-level treemap of CO2 emissions, flag markers in a beeswarm and ranked bars"
+                      width="1663"
+                      height="2400"
+                      loading="lazy"
+                    />
                   </div>
                   <div class="figcap">
-                    zones and conduits · infrastructure security map
+                    ten charts from the library · real data, three themes
                   </div>
                 </div>
               </div>
@@ -2111,6 +2130,60 @@
             </div>
           </article>
 
+          <article class="piece">
+            <div class="comp sc-right">
+              <div class="txt">
+                <div class="head">
+                  <span class="sq" aria-hidden="true"></span
+                  ><span class="num">04</span>
+                  <h3 class="ttl">Infrastructure Security Map</h3>
+                </div>
+                <div class="piece-meta">Omny · freelance · fixed-scope</div>
+                <p class="piece-body">
+                  Industrial networks are segmented into zones for safety, but
+                  most teams audit that segmentation in spreadsheets and PDF
+                  reports. The
+                  <strong>Zones and Conduits</strong> diagram inside Omny's
+                  platform turns it into a live, interactive map where assets
+                  are automatically categorised and their communication pathways
+                  visualised against the ISA/IEC 62443 standard. A
+                  <strong>custom tree layout</strong> nests multiple asset
+                  levels inside zones.
+                </p>
+                <div class="piece-foot">
+                  <span>Svelte · D3 · custom tree layout</span>
+                </div>
+              </div>
+              <div class="showcase">
+                <div class="main figunit">
+                  <div class="preview-confidential">
+                    <div class="img contain on-dark preview-muted">
+                      <img
+                        src="assets/omny.png"
+                        alt="Infrastructure Security Map, Zones and Conduits diagram showing assets segmented into security zones"
+                        width="2340"
+                        height="1606"
+                        loading="lazy"
+                        class="no-lightbox"
+                      />
+                    </div>
+                    <div class="withheld withheld-overlay">
+                      <span class="wl">Confidential</span>
+                      <span class="wn"
+                        >Client work under NDA. Abstracted walkthrough of the
+                        layout strategy and interaction design available on a
+                        call.</span
+                      >
+                    </div>
+                  </div>
+                  <div class="figcap">
+                    zones and conduits · infrastructure security map
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <div class="also-built">
             <div class="also-grid">
               <article class="also-row">
@@ -2123,7 +2196,7 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">04</span>
+                    <span class="also-num">05</span>
                     <h3 class="also-title">Unga Mördare</h3>
                   </div>
                   <div class="also-meta">
@@ -2156,7 +2229,7 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">05</span>
+                    <span class="also-num">06</span>
                     <h3 class="also-title">De Som Kom 2015</h3>
                   </div>
                   <div class="also-meta">
@@ -2178,83 +2251,6 @@
                   </div>
                 </div>
               </article>
-              <article class="also-row">
-                <div
-                  class="img on-dark fill"
-                  style="--bg: url(assets/erosion1.jpg); --pos: center 32%"
-                  role="img"
-                  aria-label="Erosion of European democracy, heatmap of year-on-year democracy score changes"
-                  data-src="assets/erosion1.jpg"
-                ></div>
-                <div class="also-info">
-                  <div class="also-head">
-                    <span class="also-num">06</span>
-                    <h3 class="also-title">Erosion of European Democracy</h3>
-                  </div>
-                  <div class="also-meta">explained.media · V-Dem · Observable · 2024</div>
-                  <div class="also-desc">A heatmap of 39 European countries, colouring the years each democracy score rose or fell since 2011.</div>
-                  <div class="also-link">
-                    <a href="https://observablehq.com/d/61701e2d85aa05a6" target="_blank" rel="noopener noreferrer">View →</a>
-                  </div>
-                </div>
-              </article>
-              <article class="also-row">
-                <div
-                  class="img fill"
-                  style="--bg: url(assets/democracy2.png); --pos: center 65%"
-                  role="img"
-                  aria-label="Europe's democratic backsliding, slope chart comparing liberal democracy scores in 2012 and 2022"
-                  data-src="assets/democracy2.png"
-                ></div>
-                <div class="also-info">
-                  <div class="also-head">
-                    <span class="also-num">07</span>
-                    <h3 class="also-title">Europe's Democratic Backsliding</h3>
-                  </div>
-                  <div class="also-meta">explained.media · V-Dem · Observable · 2024</div>
-                  <div class="also-desc">A slope chart of liberal democracy scores, 2012 against 2022: which countries fell, and by how much.</div>
-                  <div class="also-link">
-                    <a href="https://observablehq.com/d/65193c21ec0e09ab" target="_blank" rel="noopener noreferrer">View →</a>
-                  </div>
-                </div>
-              </article>
-              <article class="also-row">
-                <div
-                  class="img fill"
-                  style="--bg: url(assets/disputedareas.jpg); --pos: center top"
-                  role="img"
-                  aria-label="Disputed Borders, small multiples of all contested regions"
-                  data-src="assets/disputedareas.jpg"
-                ></div>
-                <div class="also-info">
-                  <div class="also-head">
-                    <span class="also-num">08</span>
-                    <h3 class="also-title">Disputed Borders</h3>
-                  </div>
-                  <div class="also-meta">explained.media · cartography · D3 · Observable</div>
-                  <div class="also-desc">Every contested region on one page. Each region gets its own scale, so sparse continents stay legible.</div>
-                  <div class="also-link">
-                    <a href="https://observablehq.com/d/a959ea8e5b1aa989" target="_blank" rel="noopener noreferrer">View →</a>
-                  </div>
-                </div>
-              </article>
-              <article class="also-row">
-                <div
-                  class="img"
-                  style="--bg: url(assets/trendchange.png)"
-                  role="img"
-                  aria-label="Trend change detection for MAU actuals"
-                  data-src="assets/trendchange.png"
-                ></div>
-                <div class="also-info">
-                  <div class="also-head">
-                    <span class="also-num">09</span>
-                    <h3 class="also-title">Trend Detection</h3>
-                  </div>
-                  <div class="also-meta">product · data science · time series</div>
-                  <div class="also-desc">Automatic change-point detection in time-series MAU data.</div>
-                </div>
-              </article>
             </div>
           </div>
 
@@ -2268,7 +2264,7 @@
                   aria-label="Valkompass, Swedish election party matcher"
                   data-src="assets/electioncompass.png"
                 ></div>
-                <span class="thumb-num">10</span>
+                <span class="thumb-num">07</span>
                 <h3 class="thumb-title">Valkompass</h3>
                 <div class="thumb-meta">
                   Aftonbladet · election party matcher built with Göteborg
@@ -2283,7 +2279,7 @@
                   aria-label="Skräp i Gamla Stan, 3D visualisation of how much trash would fill Stockholm's old town"
                   data-src="assets/skrap.png"
                 ></div>
-                <span class="thumb-num">11</span>
+                <span class="thumb-num">08</span>
                 <h3 class="thumb-title">Skräp i Gamla Stan</h3>
                 <div class="thumb-meta">
                   Aftonbladet · 3D volume visualisation of Stockholm's waste
@@ -2297,7 +2293,7 @@
                   aria-label="Greta Thunberg Atlantic crossing, live position tracker"
                   data-src="assets/gretatracker.png"
                 ></div>
-                <span class="thumb-num">12</span>
+                <span class="thumb-num">09</span>
                 <h3 class="thumb-title">Atlantic Crossing Tracker</h3>
                 <div class="thumb-meta">
                   Aftonbladet · real-time position tracker for Thunberg's 2019
@@ -2309,47 +2305,8 @@
 
           <h3 class="work-group">Personal projects</h3>
           <div class="also-built personal-grid">
+            <h4 class="work-subgroup">Design techniques</h4>
             <div class="also-grid">
-              <article class="also-row">
-                <div
-                  class="img"
-                  style="--bg: url(assets/underfunded.jpg)"
-                  role="img"
-                  aria-label="Where is the money missing? Bivariate world map of humanitarian need against unfunded UN appeals"
-                  data-src="assets/underfunded.jpg"
-                ></div>
-                <div class="also-info">
-                  <div class="also-head">
-                    <span class="also-num">13</span>
-                    <h3 class="also-title">Where Is the Money Missing?</h3>
-                  </div>
-                  <div class="also-meta">Personal · humanitarian · OCHA · INFORM</div>
-                  <div class="also-desc">Humanitarian need against the share of each country's 2025 UN appeals that went unfunded. Persistent gaps since 2021 are outlined.</div>
-                  <div class="also-link">
-                    <a href="https://gitnoise.github.io/bivariate-maps/cases/underfunded-crises/" target="_blank" rel="noopener noreferrer">View →</a>
-                  </div>
-                </div>
-              </article>
-              <article class="also-row">
-                <div
-                  class="img fill"
-                  style="--bg: url(assets/democracydashboard.jpg)"
-                  role="img"
-                  aria-label="Democracy in Europe dashboard, Hungary's Liberal Democracy Index with governing parties shaded"
-                  data-src="assets/democracydashboard.jpg"
-                ></div>
-                <div class="also-info">
-                  <div class="also-head">
-                    <span class="also-num">14</span>
-                    <h3 class="also-title">Democracy in Europe</h3>
-                  </div>
-                  <div class="also-meta">Personal · V-Dem · Svelte · D3</div>
-                  <div class="also-desc">Who governed when Europe's democracies rose and fell. 44 countries since 1945, with the governing parties shaded.</div>
-                  <div class="also-link">
-                    <a href="https://gitnoise.github.io/europe-democracy-dashboard/" target="_blank" rel="noopener noreferrer">View →</a>
-                  </div>
-                </div>
-              </article>
               <article class="also-row">
                 <div
                   class="img"
@@ -2360,7 +2317,7 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">15</span>
+                    <span class="also-num">10</span>
                     <h3 class="also-title">World Energy in Watercolour</h3>
                   </div>
                   <div class="also-meta">Personal · generative · WebGL · D3</div>
@@ -2380,13 +2337,33 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">16</span>
+                    <span class="also-num">11</span>
                     <h3 class="also-title">Board Game Taxonomy</h3>
                   </div>
                   <div class="also-meta">Personal · data study · D3 · Observable</div>
                   <div class="also-desc">A study in annotation, built on 30,000 messy, overlapping BoardGameGeek categories.</div>
                   <div class="also-link">
                     <a href="https://observablehq.com/d/33703039e1484511" target="_blank" rel="noopener noreferrer">View →</a>
+                  </div>
+                </div>
+              </article>
+              <article class="also-row">
+                <div
+                  class="img fill"
+                  style="--bg: url(assets/networkpair.jpg); --size: 112% auto; --pos: center 45%"
+                  role="img"
+                  aria-label="Network Explorer, the radial network as drawn and with one node's links highlighted"
+                  data-src="assets/networkpair.jpg"
+                ></div>
+                <div class="also-info">
+                  <div class="also-head">
+                    <span class="also-num">12</span>
+                    <h3 class="also-title">Network Explorer</h3>
+                  </div>
+                  <div class="also-meta">Personal · D3 · component</div>
+                  <div class="also-desc">A reusable radial network component with configurable layouts.</div>
+                  <div class="also-link">
+                    <a href="https://observablehq.com/d/4a52e3781ccd554c" target="_blank" rel="noopener noreferrer">View →</a>
                   </div>
                 </div>
               </article>
@@ -2400,30 +2377,137 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">17</span>
+                    <span class="also-num">13</span>
                     <h3 class="also-title">Stockholm New Builds</h3>
                   </div>
                   <div class="also-meta">Personal · 3D geospatial · Three.js · Svelte</div>
                   <div class="also-desc">Nearly 9,000 new buildings over a decade as an explorable 3D landscape that reads as both city silhouette and bar chart.</div>
                 </div>
               </article>
+            </div>
+            <h4 class="work-subgroup">Democracy &amp; politics</h4>
+            <div class="also-grid">
               <article class="also-row">
                 <div
                   class="img fill"
-                  style="--bg: url(assets/networkpair.jpg); --size: 112% auto; --pos: center 45%"
+                  style="--bg: url(assets/democracydashboard.jpg)"
                   role="img"
-                  aria-label="Network Explorer, the radial network as drawn and with one node's links highlighted"
-                  data-src="assets/networkpair.jpg"
+                  aria-label="Democracy in Europe dashboard, Hungary's Liberal Democracy Index with governing parties shaded"
+                  data-src="assets/democracydashboard.jpg"
+                ></div>
+                <div class="also-info">
+                  <div class="also-head">
+                    <span class="also-num">14</span>
+                    <h3 class="also-title">Democracy in Europe</h3>
+                  </div>
+                  <div class="also-meta">Personal · V-Dem · Svelte · D3</div>
+                  <div class="also-desc">Who governed when Europe's democracies rose and fell. 44 countries since 1945, with the governing parties shaded.</div>
+                  <div class="also-link">
+                    <a href="https://gitnoise.github.io/europe-democracy-dashboard/" target="_blank" rel="noopener noreferrer">View →</a>
+                    <a href="democracy-annotations.html">Case study →</a>
+                  </div>
+                </div>
+              </article>
+              <article class="also-row">
+                <div
+                  class="img on-dark fill"
+                  style="--bg: url(assets/erosion1.jpg); --pos: center 32%"
+                  role="img"
+                  aria-label="Erosion of European democracy, heatmap of year-on-year democracy score changes"
+                  data-src="assets/erosion1.jpg"
+                ></div>
+                <div class="also-info">
+                  <div class="also-head">
+                    <span class="also-num">15</span>
+                    <h3 class="also-title">Erosion of European Democracy</h3>
+                  </div>
+                  <div class="also-meta">Personal · explained.media · V-Dem · Observable · 2024</div>
+                  <div class="also-desc">A heatmap of 39 European countries, colouring the years each democracy score rose or fell since 2011.</div>
+                  <div class="also-link">
+                    <a href="https://observablehq.com/d/61701e2d85aa05a6" target="_blank" rel="noopener noreferrer">View →</a>
+                  </div>
+                </div>
+              </article>
+              <article class="also-row">
+                <div
+                  class="img fill"
+                  style="--bg: url(assets/democracy2.png); --pos: center 65%"
+                  role="img"
+                  aria-label="Europe's democratic backsliding, slope chart comparing liberal democracy scores in 2012 and 2022"
+                  data-src="assets/democracy2.png"
+                ></div>
+                <div class="also-info">
+                  <div class="also-head">
+                    <span class="also-num">16</span>
+                    <h3 class="also-title">Europe's Democratic Backsliding</h3>
+                  </div>
+                  <div class="also-meta">Personal · explained.media · V-Dem · Observable · 2024</div>
+                  <div class="also-desc">A slope chart of liberal democracy scores, 2012 against 2022: which countries fell, and by how much.</div>
+                  <div class="also-link">
+                    <a href="https://observablehq.com/d/65193c21ec0e09ab" target="_blank" rel="noopener noreferrer">View →</a>
+                  </div>
+                </div>
+              </article>
+              <article class="also-row">
+                <div
+                  class="img fill"
+                  style="--bg: url(assets/disputedareas.jpg); --pos: center top"
+                  role="img"
+                  aria-label="Disputed Borders, small multiples of all contested regions"
+                  data-src="assets/disputedareas.jpg"
+                ></div>
+                <div class="also-info">
+                  <div class="also-head">
+                    <span class="also-num">17</span>
+                    <h3 class="also-title">Disputed Borders</h3>
+                  </div>
+                  <div class="also-meta">Personal · explained.media · cartography · D3 · Observable</div>
+                  <div class="also-desc">Every contested region on one page. Each region gets its own scale, so sparse continents stay legible.</div>
+                  <div class="also-link">
+                    <a href="https://observablehq.com/d/a959ea8e5b1aa989" target="_blank" rel="noopener noreferrer">View →</a>
+                  </div>
+                </div>
+              </article>
+              <article class="also-row">
+                <div
+                  class="img"
+                  style="--bg: url(assets/underfunded.jpg)"
+                  role="img"
+                  aria-label="Where is the money missing? Bivariate world map of humanitarian need against unfunded UN appeals"
+                  data-src="assets/underfunded.jpg"
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
                     <span class="also-num">18</span>
-                    <h3 class="also-title">Network Explorer</h3>
+                    <h3 class="also-title">Where Is the Money Missing?</h3>
                   </div>
-                  <div class="also-meta">Personal · D3 · component</div>
-                  <div class="also-desc">A reusable radial network component with configurable layouts.</div>
+                  <div class="also-meta">Personal · humanitarian · OCHA · INFORM</div>
+                  <div class="also-desc">Humanitarian need against the share of each country's 2025 UN appeals that went unfunded. Persistent gaps since 2021 are outlined.</div>
                   <div class="also-link">
-                    <a href="https://observablehq.com/d/4a52e3781ccd554c" target="_blank" rel="noopener noreferrer">View →</a>
+                    <a href="https://gitnoise.github.io/bivariate-maps/cases/underfunded-crises/" target="_blank" rel="noopener noreferrer">View →</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <h4 class="work-subgroup">Digital humanities</h4>
+            <div class="also-grid">
+              <article class="also-row">
+                <div
+                  class="img fill"
+                  style="--bg: url(assets/medievalletters.webp)"
+                  role="img"
+                  aria-label="Who wrote to whom, letters of the Swedish realm and abroad 1165–1527, two circular networks of writers linked by bundled curves"
+                  data-src="assets/medievalletters.webp"
+                ></div>
+                <div class="also-info">
+                  <div class="also-head">
+                    <span class="also-num">19</span>
+                    <h3 class="also-title">Who Wrote to Whom</h3>
+                  </div>
+                  <div class="also-meta">Personal · Riksarkivet · network · in progress</div>
+                  <div class="also-desc">Who wrote to whom in medieval Sweden, 1165–1527. Each dot is one of 4,044 letters from the National Archives' register, red where it was sent and black where it was received.</div>
+                  <div class="also-link">
+                    <a href="who-wrote-to-whom.html">Case study →</a>
                   </div>
                 </div>
               </article>
@@ -2590,7 +2674,7 @@
             <div class="about-body">
               <p>
                 Hi, I'm Patrick. I freelance on the projects
-                <strong>a dashboard or a prompt can't finish</strong>.
+                <strong>a dashboard or a quick prompt can't finish</strong>.
               </p>
               <p>
                 Today I'm visualisation lead at Datastory, building the charting
@@ -2603,10 +2687,13 @@
                 <strong>I take on fixed-scope freelance projects.</strong>
               </p>
               <p>
-                I build with AI every day: it generates my test tools, design
-                variants and first drafts. What I add is what a prompt can't:
-                knowing when a chart is wrong, and writing the rules that keep
-                it right on real data.
+                I use AI every day. It builds my test tools, design variants
+                and first drafts. What I add is the part a prompt can't do,
+                which is knowing when a chart is wrong and writing the rules
+                that keep it right on real data.
+                <a class="inline-link" href="treemap-fairness.html"
+                  >Here's what that looked like for treemaps →</a
+                >
               </p>
 
               <p>I work in English, Swedish, Polish, and French.</p>

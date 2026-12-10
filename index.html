@@ -893,6 +893,13 @@
         margin-top: 0;
         max-width: var(--sp-prose);
       }
+      /* mirrored to keep the cards alternating: the title still comes
+         first when the columns stack */
+      @media (max-width: 860px) {
+        .comp.no-pic.flip > .txt:has(> .head) {
+          order: -1;
+        }
+      }
       .nda-note {
         margin-top: var(--sp-group);
         max-width: var(--sp-prose);
@@ -1275,6 +1282,49 @@
         max-height: 100%;
         display: block;
         object-fit: contain;
+      }
+      /* every showcase card gets the same big picture frame, the full
+         width of its column. A picture fits inside it whole, unless it
+         is marked to fill it: crop-top keeps the top of a tall poster,
+         crop-fill keeps the middle */
+      .comp > .showcase .main.figunit > .img,
+      .comp > .showcase .main.figunit > .preview-confidential,
+      .comp > .showcase > .figunit.plate > .imgrid {
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        height: auto;
+        flex: 0 0 auto;
+      }
+      .comp > .showcase .main.figunit > .img {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .comp > .showcase .main.figunit .img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .comp > .showcase .main.figunit .preview-confidential {
+        overflow: hidden;
+      }
+      /* out of the flow, so the frame keeps its shape */
+      .comp > .showcase .main.figunit .preview-confidential > .img {
+        position: absolute;
+        inset: 0;
+        height: auto;
+      }
+      .comp > .showcase .main.figunit .img.crop-top img {
+        object-fit: cover;
+        object-position: top;
+      }
+      .comp > .showcase .main.figunit .img.crop-fill img {
+        object-fit: cover;
+      }
+      /* a picture on white: the frame is white too, so it has no bars */
+      .comp > .showcase .main.figunit > .img.on-paper {
+        background: var(--paper);
+        box-shadow: var(--shadow-card);
       }
       .work-group {
         margin: var(--sp-block) 0 0;
@@ -2468,7 +2518,7 @@
                   <strong>configuration language</strong> that lets AI create
                   charts that are repeatable and <strong>on-brand</strong>, and
                   that hold up on real data.<br /><br />
-                  One engine, many voices. Eight chart types so far, with log
+                  One engine, many voices. Ten chart types so far, with log
                   scales, lanes, image markers, animation, highlights and
                   automatic labels, in light, editorial serif and dark
                   themes.
@@ -2479,12 +2529,12 @@
               </div>
               <div class="showcase">
                 <div class="main figunit">
-                  <div class="img contain on-dark">
+                  <div class="img contain on-paper">
                     <img
-                      src="assets/chartlibrary.jpg"
-                      alt="One chart engine, many voices. Ten charts from the Datastory library with real data, in light, editorial serif and dark themes. A bubble scatter, a bar chart race, life expectancy lines, a beeswarm, a stacked area, a donut, stacked columns, a two-level treemap of CO2 emissions, flag markers in a beeswarm and ranked bars"
-                      width="1663"
-                      height="2400"
+                      src="assets/chartlibrary-grid.jpg"
+                      alt="Ten charts from the Datastory library with real data, in light, editorial serif and dark themes: a bubble scatter, flag markers in a beeswarm, life expectancy lines, stacked columns, a two-level treemap of CO2 emissions, a donut, ranked bars, a bar chart race, a beeswarm in lanes and a stacked area"
+                      width="1800"
+                      height="1574"
                       loading="lazy"
                     />
                   </div>
@@ -2501,12 +2551,12 @@
               <div class="showcase">
                 <div class="main figunit">
                   <div class="preview-confidential">
-                    <div class="img contain preview-muted">
+                    <div class="img contain preview-muted crop-fill">
                       <img
                         src="assets/spotifypixelated.png"
                         alt="Anomaly Front Page, pixelated preview of a monitoring dashboard with ranked outlier stories"
-                        width="1693"
-                        height="929"
+                        width="1150"
+                        height="1298"
                         loading="lazy"
                         class="no-lightbox"
                       />
@@ -2555,86 +2605,55 @@
             </div>
           </article>
 
-          <div class="also-built">
-            <div class="also-grid">
-              <article class="also-row">
-                <div
-                  class="img fill wide"
-                  style="--bg: url(assets/ungamordare.png)"
-                  role="img"
-                  aria-label="Unga Mördare, force-directed investigation showing 58 convicted teenage murderers"
-                  data-src="assets/ungamordare.png"
-                ></div>
-                <div class="also-info">
-                  <div class="also-head">
-                    <span class="also-num">04</span>
-                    <h3 class="also-title">Unga Mördare</h3>
-                  </div>
-                  <div class="also-meta">
-                    Aftonbladet, investigation, data journalism
-                  </div>
-                  <div class="also-desc">
-                    58 teenagers convicted of murder in Sweden, small enough
-                    that every case could get a hand-drawn dot. A force-directed
-                    layout layers prior convictions, drug problems, school
-                    failures, and social services contact to expose the systemic
-                    patterns behind the cases.
-                  </div>
-                  <div class="also-link">
-                    <a
-                      href="https://static.aftonbladet-cdn.se/special/unga-mordare/tonaringarna/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >View →</a
-                    >
-                  </div>
-                </div>
-              </article>
-              <article class="also-row">
-                <div
-                  class="img fill wide"
-                  style="--bg: url(assets/desomkom.png)"
-                  role="img"
-                  aria-label="De Som Kom, welfare and integration statistics for 2015 refugees"
-                  data-src="assets/desomkom.png"
-                ></div>
-                <div class="also-info">
-                  <div class="also-head">
-                    <span class="also-num">05</span>
-                    <h3 class="also-title">De Som Kom 2015</h3>
-                  </div>
-                  <div class="also-meta">
-                    Aftonbladet, data journalism, migration, welfare
-                  </div>
-                  <div class="also-desc">
-                    Longitudinal welfare and integration statistics for refugees
-                    who arrived in Sweden during the 2015 migration crisis.
-                    Built to make employment, education, and benefit outcomes
-                    comparable across cohorts for a general audience.
-                  </div>
-                  <div class="also-link">
-                    <a
-                      href="https://static.aftonbladet-cdn.se/special/de-som-kom/statistik/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >View →</a
-                    >
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-
           <article class="piece">
-            <div class="comp sc-right no-pic">
+            <div class="comp sc-right">
               <div class="txt">
                 <div class="head">
                   <span class="sq" aria-hidden="true"></span
-                  ><span class="num">06</span>
-                  <h3 class="ttl">Infrastructure Security Map</h3>
+                  ><span class="num">04</span>
+                  <h3 class="ttl">Unga Mördare</h3>
                 </div>
-                <div class="piece-meta">Omny</div>
+                <div class="piece-meta">
+                  Aftonbladet, investigation, data journalism
+                </div>
+                <p class="piece-body">
+                  58 teenagers convicted of murder in Sweden, small enough
+                  that every case could get a <strong>hand-drawn dot</strong>.
+                  A force-directed layout layers prior convictions, drug
+                  problems, school failures, and social services contact to
+                  expose the <strong>systemic patterns</strong> behind the
+                  cases.
+                </p>
+                <div class="piece-foot">
+                  <a
+                    href="https://static.aftonbladet-cdn.se/special/unga-mordare/tonaringarna/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >View →</a
+                  >
+                </div>
               </div>
+              <div class="showcase">
+                <div class="main figunit">
+                  <div class="img contain on-paper">
+                    <img
+                      src="assets/ungamordare.png"
+                      alt="Unga Mördare, force-directed investigation showing 58 convicted teenage murderers"
+                      width="1024"
+                      height="535"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="figcap">
+                    previous convictions, one dot per teenager
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="piece">
+            <div class="comp sc-right flip no-pic">
               <div class="txt">
                 <p class="piece-body">
                   Industrial networks are segmented into zones for safety, but
@@ -2656,6 +2675,14 @@
                   <span>Svelte, D3, custom tree layout</span>
                 </div>
               </div>
+              <div class="txt">
+                <div class="head">
+                  <span class="sq" aria-hidden="true"></span
+                  ><span class="num">05</span>
+                  <h3 class="ttl">Infrastructure Security Map</h3>
+                </div>
+                <div class="piece-meta">Omny</div>
+              </div>
             </div>
           </article>
 
@@ -2675,7 +2702,7 @@
                   aria-label="Valkompass result, how well the user matches each party, as waffle charts"
                   data-src="assets/electioncompass.png"
                 ></span>
-                <span class="thumb-num">07</span>
+                <span class="thumb-num">06</span>
                 <h3 class="thumb-title">Valkompass</h3>
                 <div class="thumb-meta">
                   Aftonbladet, election compass, with Göteborg University
@@ -2694,7 +2721,7 @@
                   aria-label="Skräp i Gamla Stan, 3D visualisation of how much trash would fill Stockholm's old town"
                   data-src="assets/skrap.png"
                 ></div>
-                <span class="thumb-num">08</span>
+                <span class="thumb-num">07</span>
                 <h3 class="thumb-title">Skräp i Gamla Stan</h3>
                 <div class="thumb-meta">
                   Aftonbladet, 3D animation, environment
@@ -2713,7 +2740,7 @@
                   aria-label="Greta Thunberg Atlantic crossing, live position tracker"
                   data-src="assets/gretatracker.png"
                 ></div>
-                <span class="thumb-num">09</span>
+                <span class="thumb-num">08</span>
                 <h3 class="thumb-title">Atlantic Crossing Tracker</h3>
                 <div class="thumb-meta">
                   Aftonbladet, live map, 2019
@@ -3409,9 +3436,10 @@
         }
         const out = [];
         boxes.forEach((b, i) => {
-          if (b.ch === " ") out.push({ x: (b.r.left + b.r.right) / 2, i, space: true });
+          const end = boxes.length; // where the first line ends
+          if (b.ch === " ") out.push({ x: (b.r.left + b.r.right) / 2, i, space: true, end });
           else if (i && boxes[i - 1].ch !== " ")
-            out.push({ x: (boxes[i - 1].r.right + b.r.left) / 2, i, space: false });
+            out.push({ x: (boxes[i - 1].r.right + b.r.left) / 2, i, space: false, end });
         });
         return out;
       }
@@ -3423,9 +3451,18 @@
       // split the first text at index i into two spans; the one on the
       // square is all white, tails of letters included, so nothing
       // pokes out past the square's edge in black
-      function splitAt(el, i, firstOnSquare, space) {
+      function splitAt(el, i, firstOnSquare, space, end) {
         const node = el.firstChild;
         const rest = node.splitText(i);
+        // a square on the right covers the first line only: what wraps
+        // onto the next line stays black
+        const after = !firstOnSquare && end - i < rest.length ? rest.splitText(end - i) : null;
+        if (after) {
+          const tail = document.createElement("span");
+          tail.className = "k-part";
+          tail.textContent = after.textContent;
+          after.replaceWith(tail);
+        }
         const [a, b] = [node, rest].map((n) => {
           const part = document.createElement("span");
           part.className = "k-part";
@@ -3464,7 +3501,7 @@
               best = { c, need, move, text };
           }
           if (!best) return;
-          splitAt(ttl, best.c.i, onLeft, best.c.space);
+          splitAt(ttl, best.c.i, onLeft, best.c.space, best.c.end);
           const side = parseFloat(getComputedStyle(head).getPropertyValue("--sq-side"));
           head.style.setProperty("--sq-side", side + best.move + "px");
           // the number travels with its square
@@ -3483,7 +3520,7 @@
             .filter((c) => c.x - left > fs)
             .reduce((a, c) => (!a || Math.abs(c.x - want) < Math.abs(a.x - want) ? c : a), null);
           if (c) {
-            splitAt(talk, c.i, true, c.space);
+            splitAt(talk, c.i, true, c.space, c.end);
             const x = c.x + (c.space ? 0 : SPLIT / 2);
             talk.style.setProperty("--k-w", x - left + "px");
           }

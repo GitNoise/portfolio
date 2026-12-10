@@ -323,9 +323,15 @@
         max-width: 560px;
         height: auto;
         pointer-events: none;
-        opacity: 0.07;
-        filter: grayscale(1) contrast(1.5) brightness(1.08);
+        opacity: 0.4;
+        filter: grayscale(1) contrast(1.25) brightness(1.12);
         mix-blend-mode: multiply;
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent 2%,
+          #000 38%
+        );
+        mask-image: linear-gradient(to right, transparent 2%, #000 38%);
       }
       .k {
         color: var(--muted);
@@ -1634,8 +1640,16 @@
           right: 0;
           float: right;
           display: block;
-          opacity: 0.1;
-          filter: grayscale(1) contrast(1.5) brightness(1.08);
+          opacity: 0.28;
+          filter: grayscale(1) contrast(1.1) brightness(1.15);
+          -webkit-mask-image:
+            linear-gradient(to right, transparent 0%, #000 30%),
+            linear-gradient(to bottom, #000 45%, transparent 100%);
+          -webkit-mask-composite: source-in;
+          mask-image:
+            linear-gradient(to right, transparent 0%, #000 30%),
+            linear-gradient(to bottom, #000 45%, transparent 100%);
+          mask-composite: intersect;
         }
         .hero-facts {
           align-self: end;

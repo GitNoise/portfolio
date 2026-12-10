@@ -858,6 +858,48 @@
       .lb-next {
         right: 16px;
       }
+      .lightbox.has-cap {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .lightbox.has-cap img {
+        max-height: calc(100% - 150px);
+      }
+      .lb-cap {
+        display: none;
+        max-width: 640px;
+        color: rgba(255, 255, 255, 0.85);
+        text-align: center;
+        cursor: default;
+      }
+      .lightbox.has-cap .lb-cap {
+        display: block;
+      }
+      .lb-cap-title {
+        font: 600 var(--fs-md) / var(--lh-tight) var(--narrow);
+        color: #fff;
+      }
+      .lb-cap-meta {
+        font: 400 var(--fs-xs) var(--mono);
+        text-transform: uppercase;
+        letter-spacing: var(--ls-mono);
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 4px;
+      }
+      .lb-cap-desc {
+        font: 400 var(--fs-sm) / var(--lh-body) var(--narrow);
+        margin-top: 6px;
+      }
+      .lb-cap-links {
+        font: 400 var(--fs-xs) var(--mono);
+        text-transform: uppercase;
+        letter-spacing: var(--ls-mono);
+        margin-top: 8px;
+      }
+      .lb-cap-links a {
+        color: #fff;
+        margin: 0 8px;
+      }
       .lb-count {
         position: absolute;
         bottom: 16px;
@@ -1225,22 +1267,21 @@
         }
       }
 
-      /* Personal galleries */
+      /* Personal galleries: image and title, details on hover and in the lightbox */
       .personal-grid .also-grid {
         grid-template-columns: repeat(4, 1fr);
-        gap: var(--sp-inset) 20px;
+        gap: var(--sp-row) 20px;
       }
       .personal-grid .also-row .img {
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 3 / 2;
       }
       .personal-grid .also-row .img::before {
-        inset: 10px;
-      }
-      .personal-grid .also-row .img.fill::before {
         inset: 0;
+        background-size: var(--size, cover);
+        background-position: var(--pos, center);
       }
       .personal-grid .also-info {
-        margin-top: 8px;
+        margin-top: 10px;
       }
       .personal-grid .also-info .also-title {
         font-family: var(--narrow);
@@ -1249,17 +1290,54 @@
         letter-spacing: 0;
         line-height: var(--lh-tight);
       }
-      .personal-grid .also-info .also-meta {
-        font-size: var(--fs-xs);
-        margin-top: 4px;
-      }
-      .personal-grid .also-info .also-desc {
-        font-size: var(--fs-sm);
-        margin-top: 6px;
+      .personal-grid .also-meta,
+      .personal-grid .also-desc {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
       }
       .personal-grid .also-link {
         font-size: var(--fs-xs);
         margin-top: 6px;
+      }
+      @media (hover: hover) {
+        .personal-grid .also-link {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          aspect-ratio: 3 / 2;
+          margin: 0;
+          padding: 12px;
+          display: flex;
+          align-items: flex-end;
+          gap: 8px;
+          background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 45%);
+          opacity: 0;
+          transition: opacity var(--duration-fast) var(--ease-out);
+          pointer-events: none;
+        }
+        .personal-grid .also-row:hover .also-link,
+        .personal-grid .also-row:focus-within .also-link {
+          opacity: 1;
+        }
+        .personal-grid .also-link a {
+          pointer-events: auto;
+          color: var(--ink);
+          background: var(--paper);
+          padding: 5px 9px;
+        }
+        .personal-grid .also-link a + a {
+          margin-left: 0;
+        }
+        .personal-grid .also-link a:hover {
+          color: var(--paper);
+          background: var(--red);
+          transform: none;
+        }
       }
       @media (max-width: 1100px) {
         .personal-grid .also-grid {
@@ -2814,6 +2892,7 @@
         ←
       </button>
       <img id="lightbox-img" alt="" />
+      <div class="lb-cap"></div>
       <button class="lb-nav lb-next" type="button" aria-label="Next image">
         →
       </button>
@@ -2824,6 +2903,8 @@
       const lb = document.getElementById("lightbox");
       const lbImg = document.getElementById("lightbox-img");
       const lbCount = lb.querySelector(".lb-count");
+      const lbCap = lb.querySelector(".lb-cap");
+      lbCap.addEventListener("click", (e) => e.stopPropagation());
       const lbItems = [
         ...new Set([
           ...document.querySelectorAll(
@@ -2839,6 +2920,28 @@
         lbImg.src = el.dataset.src || el.src;
         lbImg.alt = el.alt || el.getAttribute("aria-label") || "";
         lbCount.textContent = `${lbIndex + 1} / ${lbItems.length}`;
+        const tile = el.closest(".personal-grid .also-row");
+        lb.classList.toggle("has-cap", !!tile);
+        lbCap.replaceChildren();
+        if (tile) {
+          for (const [sel, cls] of [
+            [".also-title", "lb-cap-title"],
+            [".also-meta", "lb-cap-meta"],
+            [".also-desc", "lb-cap-desc"],
+            [".also-link", "lb-cap-links"],
+          ]) {
+            const src = tile.querySelector(sel);
+            if (!src) continue;
+            const div = document.createElement("div");
+            div.className = cls;
+            if (cls === "lb-cap-links") {
+              src.querySelectorAll("a").forEach((a) => div.append(a.cloneNode(true)));
+            } else {
+              div.textContent = src.textContent.trim();
+            }
+            lbCap.append(div);
+          }
+        }
       }
 
       function openLb(i) {

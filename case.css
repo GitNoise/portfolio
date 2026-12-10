@@ -75,6 +75,7 @@ a:focus-visible {
 }
 .case-meta .tag {
   color: var(--red);
+  margin-right: 8px;
 }
 .case-head h1 {
   margin-top: 20px;

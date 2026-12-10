@@ -4,7 +4,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Patrick Wojda – Senior Data Visualisation Engineer, Stockholm</title>
+    <title>Patrick Wojda – Data Visualisation Design Engineer, Stockholm</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -12,17 +12,17 @@
     />
     <meta
       name="description"
-      content="Senior data visualisation and frontend engineer. Custom-built interactive tools and visual explainers for newsrooms, NGOs, and research teams. Viz lead at Datastory. Previously Spotify, UN, Aftonbladet."
+      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams. Viz lead at Datastory. Previously Spotify, UN, Aftonbladet."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gitnoise.github.io/portfolio/" />
     <meta
       property="og:title"
-      content="Patrick Wojda – Senior Data Visualisation Engineer"
+      content="Patrick Wojda – Data Visualisation Design Engineer"
     />
     <meta
       property="og:description"
-      content="Senior data visualisation and frontend engineer. Custom-built interactive tools and visual explainers for newsrooms, NGOs, and research teams. Viz lead at Datastory. Previously Spotify, UN, Aftonbladet."
+      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams. Viz lead at Datastory. Previously Spotify, UN, Aftonbladet."
     />
     <meta
       property="og:image"
@@ -32,16 +32,16 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Senior data visualisation engineer. Custom-built interactive tools and visual explainers for newsrooms, NGOs, and research teams."
+      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Patrick Wojda – Senior Data Visualisation Engineer"
+      content="Patrick Wojda – Data Visualisation Design Engineer"
     />
     <meta
       name="twitter:description"
-      content="Senior data visualisation and frontend engineer. Custom-built interactive tools and visual explainers for newsrooms, NGOs, and research teams. Viz lead at Datastory. Previously Spotify, UN, Aftonbladet."
+      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams. Viz lead at Datastory. Previously Spotify, UN, Aftonbladet."
     />
     <meta
       name="twitter:image"
@@ -49,7 +49,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="Senior data visualisation engineer. Custom-built interactive tools and visual explainers for newsrooms, NGOs, and research teams."
+      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams."
     />
     <link rel="canonical" href="https://gitnoise.github.io/portfolio/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -284,19 +284,25 @@
         display: contents;
         color: var(--ink);
       }
+      /* Two lines at every width: the type shrinks to fit the column
+         instead of wrapping onto a third line */
       .hero h1 {
-        font-size: clamp(64px, 9vw, 110px);
+        white-space: nowrap;
+        font-size: min(110px, 14.4cqi);
         font-weight: 800;
-        line-height: 0.92;
+        line-height: 1.12;
         letter-spacing: -3px;
       }
       .hero h1 .blk {
         display: inline-block;
         background: var(--red-block);
         color: var(--paper);
-        padding: 0 12px;
+        /* tall enough for the ascenders of "readable." */
+        line-height: 0.9;
+        padding: 0.14em 0.13em 0.02em;
       }
       .hero-col {
+        container-type: inline-size;
         grid-column: 1;
         grid-row: 1;
         position: relative;
@@ -312,6 +318,15 @@
         max-width: var(--sp-prose);
         line-height: 1.4;
         color: var(--text);
+      }
+      .hero-kicker {
+        font-family: var(--mono);
+        font-size: var(--fs-sm);
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: var(--ls-label);
+        /* sits close to the headline, not a full block gap away */
+        margin-bottom: calc(14px - var(--sp-component) - 8px);
       }
       .hero-avail {
         font-family: var(--mono);
@@ -564,6 +579,7 @@
         font-weight: 400;
         letter-spacing: 0;
         color: var(--muted);
+        margin-left: 8px;
       }
       .inline-link {
         color: var(--red);
@@ -1670,57 +1686,89 @@
           padding: 0 20px;
           overflow-x: clip;
         }
-        /* Phone and tablet: the headline always breaks into three short
-           lines, and the portrait sits to its right, exactly as tall as the
-           headline, so the face never ends up behind any text. */
+        /* Tablet: the desktop layout, with the portrait beside the whole
+           intro, in a narrower column */
         .hero-wrap {
-          grid-template-columns: auto 1fr;
-          column-gap: 24px;
-          padding: calc(var(--sp-row) + 8px) 0 var(--sp-component);
-        }
-        .hero-col {
-          display: contents;
-        }
-        .hero h1 {
-          grid-column: 1;
-          grid-row: 1;
-          font-size: clamp(28px, 10vw, 46px);
-          letter-spacing: -1.5px;
-        }
-        .hero h1 .br-sm {
-          display: inline;
-        }
-        .hero-role,
-        .hero-avail {
-          grid-column: 1 / -1;
-          margin-top: calc(var(--sp-component) + 8px);
+          grid-template-columns: 1fr 30%;
+          padding: calc(var(--sp-row) + 16px) 0 var(--sp-component);
         }
         .hero-role {
-          grid-row: 2;
           font-size: var(--fs-body);
         }
-        .hero-avail {
-          grid-row: 3;
-        }
         .hero-side {
-          grid-column: 2;
-          grid-row: 1;
-          justify-self: start;
-          margin: 0;
-          /* 44% larger than the headline, shifted up by 20% of its height */
-          transform: translateY(-20%) scale(1.44);
-          transform-origin: left top;
-          -webkit-mask-image:
-            linear-gradient(to right, transparent 0%, #000 12%),
-            linear-gradient(to bottom, #000 92%, transparent 100%);
-          -webkit-mask-composite: source-in;
-          mask-image:
-            linear-gradient(to right, transparent 0%, #000 12%),
-            linear-gradient(to bottom, #000 92%, transparent 100%);
-          mask-composite: intersect;
+          /* capped so the face stays clear of the intro text */
+          max-width: 40%;
+          background-size: contain;
+          background-position: right center;
+        }
+        /* Phone: the portrait sits beside the title line and headline,
+           centred on them, so the face never ends up behind body text */
+        @media (max-width: 560px) {
+          .hero-wrap {
+            grid-template-columns: auto minmax(0, 1fr);
+            column-gap: 0;
+            padding: calc(var(--sp-row) + 8px) 0 var(--sp-component);
+          }
+          .hero-col {
+            display: contents;
+          }
+          .hero-kicker {
+            grid-column: 1;
+            grid-row: 1;
+            /* takes the headline's width instead of widening its column */
+            contain: inline-size;
+            font-size: 10.5px;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+          }
+          .hero h1 {
+            grid-column: 1;
+            grid-row: 2;
+            /* headline + gap + portrait fill the width on small screens */
+            font-size: min(48px, calc((100vw - 64px) / 8.8));
+            letter-spacing: -1.5px;
+          }
+          .hero h1 .br-sm {
+            display: inline;
+          }
+          .hero-role,
+          .hero-avail {
+            grid-column: 1 / -1;
+            margin-top: calc(var(--sp-component) + 8px);
+          }
+          .hero-role {
+            grid-row: 3;
+          }
+          .hero-avail {
+            grid-row: 4;
+          }
+          .hero-side {
+            /* spans the title line and the headline, centred on them */
+            grid-column: 2;
+            grid-row: 1 / 3;
+            justify-self: start;
+            margin: 0;
+            /* 25% larger than the title and headline, tucked 10% under the
+               text, and never past the right margin (1.25 - 0.1 = 1.15) */
+            max-width: calc(100% / 1.15);
+            transform: translateX(-10%) scale(1.25);
+            transform-origin: left center;
+            background-size: contain;
+            background-position: left center;
+            -webkit-mask-image:
+              linear-gradient(to right, transparent 0%, #000 12%),
+              linear-gradient(to bottom, #000 92%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+              linear-gradient(to right, transparent 0%, #000 12%),
+              linear-gradient(to bottom, #000 92%, transparent 100%);
+            mask-composite: intersect;
+          }
+          .hero-facts {
+            grid-row: 5;
+          }
         }
         .hero-facts {
-          grid-row: 4;
           margin-top: calc(var(--sp-row) + 8px);
           /* one column: keep the lines a similar length */
           max-width: 20em;
@@ -1733,7 +1781,7 @@
         .hero-facts .fact + .fact {
           padding: 0;
         }
-        @media (min-width: 600px) {
+        @media (min-width: 700px) {
           .hero-facts {
             max-width: none;
             grid-template-columns: repeat(3, 1fr);
@@ -1998,7 +2046,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Patrick Wojda",
-        "jobTitle": "Senior Data Visualisation Engineer",
+        "jobTitle": "Data Visualisation Design Engineer",
         "url": "https://gitnoise.github.io/portfolio/",
         "address": {
           "@type": "PostalAddress",
@@ -2062,16 +2110,19 @@
         <div class="hero-wrap">
           <section class="hero">
             <div class="hero-col">
+              <p class="hero-kicker">
+                Data visualisation design engineer
+              </p>
               <h1>
-                Senior data<br class="br-sm" /> visualisation<br /><span
+                Dense data<br /> made <span
                   class="blk"
-                  >engineer.</span
+                  >readable.</span
                 >
               </h1>
               <p class="hero-role">
-                Custom-built interactive tools and visual explainers for
-                newsrooms, NGOs, and research teams. Charts that have to be
-                right, not just look right.
+                I design and build charts, and the tools behind them, for
+                newsrooms, NGOs and research teams. Charts that have
+                to be right, not just look right.
               </p>
               <p class="hero-avail">
                 Viz lead at Datastory. Available for fixed-scope freelance
@@ -2127,14 +2178,11 @@
           <div class="clients-grid">
             <div class="client">
               <div class="client-name">
-                Datastory <span class="client-rel">· current role</span>
+                Datastory <span class="client-rel">current role</span>
               </div>
               <div class="client-desc">
                 Visualisation lead. I build the chart library behind our
                 data-storytelling platform.
-                <a class="inline-link" href="treemap-fairness.html"
-                  >Case study · making treemaps fair(er) →</a
-                >
               </div>
             </div>
             <div class="client">
@@ -2219,7 +2267,7 @@
                   <h3 class="ttl">Covid-19 Dashboard</h3>
                 </div>
                 <div class="piece-meta">
-                  public health · Aftonbladet · crisis communication · public
+                  public health, Aftonbladet, crisis communication, public
                 </div>
                 <p class="piece-body">
                   Aftonbladet's COVID dashboard, maintained across the full arc
@@ -2252,7 +2300,7 @@
                   <h3 class="ttl">Datastory Visualisation Library</h3>
                 </div>
                 <div class="piece-meta">
-                  Datastory · current role · AI · configuration language
+                  Datastory, current role, AI, configuration language
                 </div>
                 <p class="piece-body">
                   The visualisation library behind Datastory's storytelling
@@ -2267,7 +2315,7 @@
                 </p>
                 <aside class="margin-note left" data-dy="0">Thailand, Tanzania and the UK have almost the same population. So in a treemap they should get the same area... right?</aside>
                 <div class="piece-foot">
-                  <a href="treemap-fairness.html">Case study · making treemaps fair(er) →</a>
+                  <a href="treemap-fairness.html">Case study on making treemaps fair(er) →</a>
                 </div>
               </div>
               <div class="showcase">
@@ -2282,7 +2330,7 @@
                     />
                   </div>
                   <div class="figcap">
-                    ten charts from the library · real data, three themes
+                    ten charts from the library, real data, three themes
                   </div>
                 </div>
               </div>
@@ -2313,7 +2361,7 @@
                       >
                     </div>
                   </div>
-                  <div class="figcap">anomaly front page · preview</div>
+                  <div class="figcap">anomaly front page, preview</div>
                 </div>
               </div>
               <div class="txt">
@@ -2323,7 +2371,7 @@
                   <h3 class="ttl">Anomaly Front Page</h3>
                 </div>
                 <div class="piece-meta">
-                  Spotify · product · with data science
+                  Spotify, product, with data science
                 </div>
                 <p class="piece-body">
                   The anomalies that matter were buried in
@@ -2343,7 +2391,7 @@
                 </p>
                 <aside class="margin-note right" data-dy="0">Highs and lows, sudden changes, outliers and what's driving them... pretty much what I did at Spotify.</aside>
                 <div class="piece-foot">
-                  <span>Next.js · React · D3</span>
+                  <span>Next.js, React, D3</span>
                 </div>
               </div>
             </div>
@@ -2357,7 +2405,7 @@
                   ><span class="num">04</span>
                   <h3 class="ttl">Infrastructure Security Map</h3>
                 </div>
-                <div class="piece-meta">Omny · freelance · fixed-scope</div>
+                <div class="piece-meta">Omny, freelance, fixed-scope</div>
                 <p class="piece-body">
                   Industrial networks are segmented into zones for safety, but
                   most teams audit that segmentation in spreadsheets and PDF
@@ -2370,7 +2418,7 @@
                   levels inside zones.
                 </p>
                 <div class="piece-foot">
-                  <span>Svelte · D3 · custom tree layout</span>
+                  <span>Svelte, D3, custom tree layout</span>
                 </div>
               </div>
               <div class="showcase">
@@ -2396,7 +2444,7 @@
                     </div>
                   </div>
                   <div class="figcap">
-                    zones and conduits · infrastructure security map
+                    zones and conduits, infrastructure security map
                   </div>
                 </div>
               </div>
@@ -2419,7 +2467,7 @@
                     <h3 class="also-title">Unga Mördare</h3>
                   </div>
                   <div class="also-meta">
-                    Aftonbladet · investigation · data journalism
+                    Aftonbladet, investigation, data journalism
                   </div>
                   <div class="also-desc">
                     58 teenagers convicted of murder in Sweden, small enough
@@ -2452,7 +2500,7 @@
                     <h3 class="also-title">De Som Kom 2015</h3>
                   </div>
                   <div class="also-meta">
-                    Aftonbladet · data journalism · migration · welfare
+                    Aftonbladet, data journalism, migration, welfare
                   </div>
                   <div class="also-desc">
                     Longitudinal welfare and integration statistics for refugees
@@ -2492,7 +2540,7 @@
                 <span class="thumb-num">07</span>
                 <h3 class="thumb-title">Valkompass</h3>
                 <div class="thumb-meta">
-                  Aftonbladet · election compass · with Göteborg University
+                  Aftonbladet, election compass, with Göteborg University
                 </div>
                 <p class="thumb-desc">
                   The results view for Aftonbladet's election compasses, for
@@ -2511,7 +2559,7 @@
                 <span class="thumb-num">08</span>
                 <h3 class="thumb-title">Skräp i Gamla Stan</h3>
                 <div class="thumb-meta">
-                  Aftonbladet · 3D animation · environment
+                  Aftonbladet, 3D animation, environment
                 </div>
                 <p class="thumb-desc">
                   A 3D model of Gamla stan that fills up month by month, so a
@@ -2530,7 +2578,7 @@
                 <span class="thumb-num">09</span>
                 <h3 class="thumb-title">Atlantic Crossing Tracker</h3>
                 <div class="thumb-meta">
-                  Aftonbladet · live map · 2019
+                  Aftonbladet, live map, 2019
                 </div>
                 <p class="thumb-desc">
                   Greta Thunberg's sail from Plymouth to New York, followed
@@ -2557,7 +2605,7 @@
                   <div class="also-head">
                     <h3 class="also-title">World Energy in Watercolour</h3>
                   </div>
-                  <div class="also-meta">Personal · generative · WebGL · D3</div>
+                  <div class="also-meta">Personal, generative, WebGL, D3</div>
                   <div class="also-desc">World energy use by source, 1965–2024, as a bump stream painted by a WebGL watercolour shader.</div>
                   <div class="also-link">
                     <a href="https://gitnoise.github.io/energywatercolour/" target="_blank" rel="noopener noreferrer">View →</a>
@@ -2576,7 +2624,7 @@
                   <div class="also-head">
                     <h3 class="also-title">Board Game Taxonomy</h3>
                   </div>
-                  <div class="also-meta">Personal · data study · D3 · Observable</div>
+                  <div class="also-meta">Personal, data study, D3, Observable</div>
                   <div class="also-desc">A study in annotation, built on 30,000 messy, overlapping BoardGameGeek categories.</div>
                   <div class="also-link">
                     <a href="https://observablehq.com/d/33703039e1484511" target="_blank" rel="noopener noreferrer">Case study →</a>
@@ -2595,7 +2643,7 @@
                   <div class="also-head">
                     <h3 class="also-title">Network Explorer</h3>
                   </div>
-                  <div class="also-meta">Personal · D3 · component</div>
+                  <div class="also-meta">Personal, D3, component</div>
                   <div class="also-desc">A reusable radial network component with configurable layouts.</div>
                   <div class="also-link">
                     <a href="https://observablehq.com/d/4a52e3781ccd554c" target="_blank" rel="noopener noreferrer">View →</a>
@@ -2614,7 +2662,7 @@
                   <div class="also-head">
                     <h3 class="also-title">Stockholm New Builds</h3>
                   </div>
-                  <div class="also-meta">Personal · 3D geospatial · Three.js · Svelte</div>
+                  <div class="also-meta">Personal, 3D geospatial, Three.js, Svelte</div>
                   <div class="also-desc">Nearly 9,000 new buildings over a decade as an explorable 3D landscape that reads as both city silhouette and bar chart.</div>
                 </div>
               </article>
@@ -2634,7 +2682,7 @@
                   <div class="also-head">
                     <h3 class="also-title">Democracy in Europe</h3>
                   </div>
-                  <div class="also-meta">Personal · V-Dem · Svelte · D3</div>
+                  <div class="also-meta">Personal, V-Dem, Svelte, D3</div>
                   <div class="also-desc">Who governed when Europe's democracies rose and fell. 44 countries since 1945, with the governing parties shaded.</div>
                   <div class="also-link">
                     <a href="https://gitnoise.github.io/europe-democracy-dashboard/" target="_blank" rel="noopener noreferrer">View →</a>
@@ -2654,7 +2702,7 @@
                   <div class="also-head">
                     <h3 class="also-title">Erosion of European Democracy</h3>
                   </div>
-                  <div class="also-meta">Personal · explained.media · V-Dem · Observable · 2024</div>
+                  <div class="also-meta">Personal, explained.media, V-Dem, Observable, 2024</div>
                   <div class="also-desc">A heatmap of 39 European countries, colouring the years each democracy score rose or fell since 2011.</div>
                   <div class="also-link">
                     <a href="https://observablehq.com/d/61701e2d85aa05a6" target="_blank" rel="noopener noreferrer">View →</a>
@@ -2673,7 +2721,7 @@
                   <div class="also-head">
                     <h3 class="also-title">Europe's Democratic Backsliding</h3>
                   </div>
-                  <div class="also-meta">Personal · explained.media · V-Dem · Observable · 2024</div>
+                  <div class="also-meta">Personal, explained.media, V-Dem, Observable, 2024</div>
                   <div class="also-desc">A slope chart of liberal democracy scores, 2012 against 2022: which countries fell, and by how much.</div>
                   <div class="also-link">
                     <a href="https://observablehq.com/d/65193c21ec0e09ab" target="_blank" rel="noopener noreferrer">View →</a>
@@ -2692,7 +2740,7 @@
                   <div class="also-head">
                     <h3 class="also-title">Disputed Borders</h3>
                   </div>
-                  <div class="also-meta">Personal · explained.media · cartography · D3 · Observable</div>
+                  <div class="also-meta">Personal, explained.media, cartography, D3, Observable</div>
                   <div class="also-desc">Every contested region on one page. Each region gets its own scale, so sparse continents stay legible.</div>
                   <div class="also-link">
                     <a href="https://observablehq.com/d/a959ea8e5b1aa989" target="_blank" rel="noopener noreferrer">View →</a>
@@ -2711,7 +2759,7 @@
                   <div class="also-head">
                     <h3 class="also-title">Where Is the Money Missing?</h3>
                   </div>
-                  <div class="also-meta">Personal · humanitarian · OCHA · INFORM</div>
+                  <div class="also-meta">Personal, humanitarian, OCHA, INFORM</div>
                   <div class="also-desc">Humanitarian need against the share of each country's 2025 UN appeals that went unfunded. Persistent gaps since 2021 are outlined.</div>
                   <div class="also-link">
                     <a href="https://gitnoise.github.io/bivariate-maps/cases/underfunded-crises/" target="_blank" rel="noopener noreferrer">View →</a>
@@ -2734,7 +2782,7 @@
                   <div class="also-head">
                     <h3 class="also-title">Who Wrote to Whom</h3>
                   </div>
-                  <div class="also-meta">Personal · Riksarkivet · network · in progress</div>
+                  <div class="also-meta">Personal, Riksarkivet, network, in progress</div>
                   <div class="also-desc">Who wrote to whom in medieval Sweden, 1165–1527. Each dot is one of 4,044 letters from the National Archives' register, red where it was sent and black where it was received.</div>
                   <div class="also-link">
                     <a href="who-wrote-to-whom.html">Case study →</a>

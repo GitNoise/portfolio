@@ -293,13 +293,28 @@
         line-height: 1.12;
         letter-spacing: -3px;
       }
+      /* Punk zine block: a pasted-on strip, tilted and knocked off
+         register, so the letters spill past its edges instead of
+         sitting neatly inside it */
       .hero h1 .blk {
         display: inline-block;
-        background: var(--red-block);
+        position: relative;
+        isolation: isolate;
         color: var(--paper);
-        /* tall enough for the ascenders of "readable." */
         line-height: 0.9;
-        padding: 0.14em 0.13em 0.02em;
+        padding: 0 0.1em;
+      }
+      .hero h1 .blk::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        /* uneven insets: the strip overhangs left and drops below the
+           baseline, while staying tall enough for the ascenders, which
+           are white and would vanish on the page */
+        inset: -0.1em -0.05em -0.08em -0.14em;
+        background: var(--red-block);
+        transform: rotate(-2.2deg) skewX(-3deg);
+        transform-origin: 30% 60%;
       }
       .hero-col {
         container-type: inline-size;

@@ -857,6 +857,31 @@
         justify-content: space-between;
         gap: var(--sp-element);
       }
+      /* a project without a picture: title on the left, text on the
+         right, and a note on why there is nothing to show */
+      .comp.no-pic .piece-body {
+        margin-top: 0;
+        max-width: var(--sp-prose);
+      }
+      .nda-note {
+        margin-top: var(--sp-group);
+        max-width: var(--sp-prose);
+        padding-left: 16px;
+        border-left: 3px solid var(--red);
+        font-family: var(--narrow);
+        font-size: var(--fs-md);
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .nda-label {
+        display: block;
+        margin-bottom: 4px;
+        font-family: var(--mono);
+        font-size: var(--fs-xs);
+        letter-spacing: var(--ls-section);
+        text-transform: uppercase;
+        color: var(--red);
+      }
       .withheld-fill {
         min-height: 240px;
         height: 100%;
@@ -1054,13 +1079,6 @@
       .comp.sc-left,
       .comp.sc-right {
         grid-template-columns: minmax(280px, 1fr) minmax(0, 1.72fr);
-      }
-      /* a project shown without a picture */
-      .comp.text-only {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .comp.text-only .txt {
-        max-width: var(--sp-prose);
       }
       .comp.framed {
         padding: 8px 28px;
@@ -2447,14 +2465,16 @@
           </article>
 
           <article class="piece">
-            <div class="comp text-only">
+            <div class="comp sc-right no-pic">
               <div class="txt">
                 <div class="head">
                   <span class="sq" aria-hidden="true"></span
                   ><span class="num">04</span>
                   <h3 class="ttl">Infrastructure Security Map</h3>
                 </div>
-                <div class="piece-meta">Omny, freelance, fixed-scope</div>
+                <div class="piece-meta">Omny</div>
+              </div>
+              <div class="txt">
                 <p class="piece-body">
                   Industrial networks are segmented into zones for safety, but
                   most teams audit that segmentation in spreadsheets and PDF
@@ -2465,6 +2485,11 @@
                   visualised against the ISA/IEC 62443 standard. A
                   <strong>custom tree layout</strong> nests multiple asset
                   levels inside zones.
+                </p>
+                <p class="nda-note">
+                  <span class="nda-label">Confidential</span>
+                  Client work under NDA, so I can't show the map here. Happy to
+                  walk through the layout and interaction design on a call.
                 </p>
                 <div class="piece-foot">
                   <span>Svelte, D3, custom tree layout</span>

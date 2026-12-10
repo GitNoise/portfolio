@@ -8,11 +8,11 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23e2216a'/><text x='16' y='22.5' font-family='system-ui,-apple-system,sans-serif' font-size='18' font-weight='800' fill='%23fff' text-anchor='middle' letter-spacing='-1'>pw</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23e84d88'/><text x='16' y='22.5' font-family='system-ui,-apple-system,sans-serif' font-size='18' font-weight='800' fill='%23fff' text-anchor='middle' letter-spacing='-1'>pw</text></svg>"
     />
     <meta
       name="description"
-      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams. Viz lead at Datastory. Previously Spotify, UN, Aftonbladet."
+      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams. Previously Spotify, UN, Aftonbladet."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gitnoise.github.io/portfolio/" />
@@ -22,7 +22,7 @@
     />
     <meta
       property="og:description"
-      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams. Viz lead at Datastory. Previously Spotify, UN, Aftonbladet."
+      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams. Previously Spotify, UN, Aftonbladet."
     />
     <meta
       property="og:image"
@@ -41,7 +41,7 @@
     />
     <meta
       name="twitter:description"
-      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams. Viz lead at Datastory. Previously Spotify, UN, Aftonbladet."
+      content="Data visualisation design engineer. Data-dense charts, and the tools behind them, for newsrooms, NGOs and research teams. Previously Spotify, UN, Aftonbladet."
     />
     <meta
       name="twitter:image"
@@ -66,14 +66,14 @@
       }
 
       :root {
-        /* Colour */
+        /* Colour: one pink accent on white */
         --paper: #ffffff;
+        --red: #e84d88; /* the pink behind "readable." */
         --ink: #111111;
-        --red: #e2216a;
-        --red-block: color-mix(in srgb, var(--red) 80%, transparent);
-        --line: #d4d4d4;
-        --muted: #555555;
         --text: #333333;
+        --muted: #555555;
+        --line: #d4d4d4;
+        --red-block: var(--red);
         --text-on-dark: #d8d6cc;
         --dark-bg: #0a0a0a;
         --dark-bg-light: #1a1a1a;
@@ -322,7 +322,7 @@
       .hero-kicker {
         font-family: var(--mono);
         font-size: var(--fs-sm);
-        color: var(--text);
+        color: var(--red);
         text-transform: uppercase;
         letter-spacing: var(--ls-label);
         /* sits close to the headline, not a full block gap away */
@@ -334,6 +334,16 @@
         color: var(--red);
         text-transform: uppercase;
         letter-spacing: var(--ls-label);
+      }
+      /* the one thing a visitor should do: a plain underlined link */
+      .hero-cta {
+        color: var(--red);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        white-space: nowrap;
+        /* always on its own line, flush left under the sentence */
+        display: table;
+        margin-top: 2px;
       }
       /* The portrait is a background on a box that stretches to the
          height of the text beside it. Its width follows from the photo's
@@ -371,8 +381,7 @@
         position: relative;
         z-index: 1;
         list-style: none;
-        margin-top: calc(var(--sp-inset) + var(--sp-gutter) + 32px);
-        padding-bottom: calc(var(--sp-tight) + 8px);
+        margin-top: var(--sp-block);
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 0;
@@ -420,9 +429,10 @@
         flex-shrink: 0;
         background: var(--red);
       }
-      .hero-wrap + .section,
-      .hero-facts + .section {
-        margin-top: calc(var(--sp-section) - 50px);
+      /* the facts strip closes the hero, so Approach follows closer
+         than a full section gap */
+      .hero-wrap + .section {
+        margin-top: var(--sp-block);
       }
       .about-skills {
         position: relative;
@@ -486,7 +496,7 @@
         color: var(--muted);
       }
       .skill-card.primary {
-        background: color-mix(in srgb, var(--red) 70%, var(--paper));
+        background: var(--red);
         box-shadow: none;
       }
       .skill-card.primary .glyph {
@@ -543,10 +553,11 @@
       }
 
       /* Client work */
-      .section:has(> .clients-grid) {
+      .section:has(> .clients-band) {
         display: flex;
         flex-direction: column;
-        gap: var(--sp-row);
+        /* room between the intro and the pink panel */
+        gap: var(--sp-block);
       }
       .clients-intro {
         font-family: var(--narrow);
@@ -558,6 +569,30 @@
       .clients-intro strong {
         font-weight: 600;
         color: var(--ink);
+      }
+      /* the clients on a solid pink panel, in white; white on this pink
+         is 4.5:1, enough for the small descriptions */
+      .clients-band {
+        background: var(--red);
+        color: var(--paper);
+        /* bleeds to the window edges; the text keeps the page's edges */
+        box-shadow: 0 0 0 100vmax var(--red);
+        clip-path: inset(0 -100vmax);
+        padding: var(--sp-inset) 0;
+      }
+      .clients-band .band-label,
+      .clients-band .client-name,
+      .clients-band .client-desc {
+        color: var(--paper);
+      }
+      .band-label {
+        font-family: var(--mono);
+        font-size: var(--fs-sm);
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: var(--ls-label);
+        color: var(--red);
+        margin-bottom: var(--sp-component);
       }
       .clients-grid {
         display: grid;
@@ -572,14 +607,6 @@
         font-weight: 700;
         letter-spacing: -0.4px;
         margin-bottom: 6px;
-      }
-      .client-rel {
-        font-family: var(--mono);
-        font-size: var(--fs-sm);
-        font-weight: 400;
-        letter-spacing: 0;
-        color: var(--muted);
-        margin-left: 8px;
       }
       .inline-link {
         color: var(--red);
@@ -633,7 +660,7 @@
       .piece-meta {
         font-family: var(--mono);
         font-size: var(--fs-sm);
-        color: var(--muted);
+        color: var(--red);
         text-transform: uppercase;
         letter-spacing: var(--ls-mono);
         margin-top: 10px;
@@ -688,7 +715,7 @@
       .img.contain {
         align-items: center;
         justify-content: center;
-        background: var(--paper);
+        background: var(--placeholder);
       }
       .img.contain.on-dark {
         background: var(--dark-bg);
@@ -1028,6 +1055,13 @@
       .comp.sc-right {
         grid-template-columns: minmax(280px, 1fr) minmax(0, 1.72fr);
       }
+      /* a project shown without a picture */
+      .comp.text-only {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .comp.text-only .txt {
+        max-width: var(--sp-prose);
+      }
       .comp.framed {
         padding: 8px 28px;
       }
@@ -1188,13 +1222,13 @@
       .work-group {
         margin: var(--sp-block) 0 0;
         padding: 48px 0 0;
-        border-top: 1px solid var(--rule, currentColor);
+        border-top: 1px solid var(--rule, var(--muted));
         font-family: var(--narrow);
         font-size: var(--fs-md);
         font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--muted);
+        color: var(--red);
       }
       #work > .work-group + .also-built {
         margin-top: 32px;
@@ -1250,6 +1284,11 @@
         inset: 0;
         background-size: var(--size, cover);
         background-position: var(--pos, center);
+      }
+      /* wide pictures get a box in their own shape, so they fill it
+         without cropping their labels */
+      .also-row .img.wide {
+        aspect-ratio: 1024 / 537;
       }
       .also-row .img.on-dark {
         background-color: var(--dark-bg-light);
@@ -1340,7 +1379,7 @@
           margin-bottom: 4px;
           opacity: 0.8;
           background: no-repeat center / contain
-            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 20'%3E%3Cpath d='M40 16 C28 18 14 14 4 4 M4 4 l1 7 M4 4 l7 1' fill='none' stroke='%23e2216a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 20'%3E%3Cpath d='M40 16 C28 18 14 14 4 4 M4 4 l1 7 M4 4 l7 1' fill='none' stroke='%23e84d88' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
         }
         .margin-note.left::before {
           margin-left: auto;
@@ -1476,6 +1515,12 @@
       }
       .thumb-item .thumb-img.on-dark {
         background-color: var(--dark-bg-light);
+      }
+      /* the picture fills the frame, no mount around it */
+      .thumb-item .thumb-img.fill::before {
+        inset: 0;
+        background-size: cover;
+        background-position: var(--pos, center);
       }
       .thumb-item .thumb-num {
         font-family: var(--mono);
@@ -1690,7 +1735,7 @@
            intro, in a narrower column */
         .hero-wrap {
           grid-template-columns: 1fr 30%;
-          padding: calc(var(--sp-row) + 16px) 0 var(--sp-component);
+          padding: calc(var(--sp-row) + 16px) 0 0;
         }
         .hero-role {
           font-size: var(--fs-body);
@@ -1707,7 +1752,7 @@
           .hero-wrap {
             grid-template-columns: auto minmax(0, 1fr);
             column-gap: 0;
-            padding: calc(var(--sp-row) + 8px) 0 var(--sp-component);
+            padding: calc(var(--sp-row) + 8px) 0 0;
           }
           .hero-col {
             display: contents;
@@ -1768,6 +1813,11 @@
             grid-row: 5;
           }
         }
+        /* the skills note hangs above About; make room so the note,
+           not the skills, keeps the usual section gap */
+        #about {
+          padding-top: 32px;
+        }
         .hero-facts {
           margin-top: calc(var(--sp-row) + 8px);
           /* one column: keep the lines a similar length */
@@ -1787,10 +1837,6 @@
             grid-template-columns: repeat(3, 1fr);
             column-gap: var(--sp-row);
           }
-        }
-        .hero-wrap + .section,
-        .hero-facts + .section {
-          margin-top: calc(var(--sp-section) - 50px);
         }
         .skill-grid {
           display: flex;
@@ -1820,7 +1866,7 @@
           white-space: nowrap;
         }
         .skill-card.primary {
-          background: color-mix(in srgb, var(--red) 70%, var(--paper));
+          background: var(--red);
           border-color: transparent;
         }
         .skill-card.primary .glyph {
@@ -1838,8 +1884,8 @@
           grid-template-columns: 1fr;
           gap: var(--sp-component);
         }
-        .section:has(> .clients-grid) {
-          gap: var(--sp-component);
+        .section:has(> .clients-band) {
+          gap: var(--sp-block);
         }
         .clients-intro {
           margin-left: 0;
@@ -2125,8 +2171,8 @@
                 to be right, not just look right.
               </p>
               <p class="hero-avail">
-                Viz lead at Datastory. Available for fixed-scope freelance
-                projects.
+                Available for fixed-scope freelance projects.
+                <a class="hero-cta" href="mailto:patwo.infodesign@proton.me">Get in touch →</a>
               </p>
             </div>
             <div
@@ -2142,7 +2188,7 @@
               Currently viz lead
             </li>
             <li class="fact">
-              Built the COVID dashboard for Aftonbladet, Sweden's #1 daily
+              Built Aftonbladet's COVID dashboard
             </li>
             <li class="fact">
               Spotify, UN, Swedish government agencies
@@ -2165,6 +2211,53 @@
 
         <section class="section">
           <h2 class="sr-only">Clients</h2>
+          <div class="clients-band">
+            <h3 class="band-label">Clients and experience</h3>
+            <div class="clients-grid">
+              <div class="client">
+                <div class="client-name">
+                  Datastory
+                </div>
+                <div class="client-desc">
+                  Visualisation lead. I build the chart library behind our
+                  data-storytelling platform.
+                </div>
+              </div>
+              <div class="client">
+                <div class="client-name">Omny</div>
+                <div class="client-desc">
+                  Network visualisation of industrial security zones, replacing
+                  spreadsheet audits.
+                </div>
+              </div>
+              <div class="client">
+                <div class="client-name">Spotify</div>
+                <div class="client-desc">
+                  Visual financial analytics tools used across Spotify Finance.
+                </div>
+              </div>
+              <div class="client">
+                <div class="client-name">Aftonbladet</div>
+                <div class="client-desc">
+                  Visualisations, maps, election tools, long-form data journalism.
+                  Inside the newsroom.
+                </div>
+              </div>
+              <div class="client">
+                <div class="client-name">Capgemini &amp; Consid</div>
+                <div class="client-desc">
+                  Systems for Swedish government agencies, embedded in client
+                  teams.
+                </div>
+              </div>
+              <div class="client">
+                <div class="client-name">United Nations</div>
+                <div class="client-desc">
+                  Data-transparency and knowledge-management systems for UNOPS.
+                </div>
+              </div>
+            </div>
+          </div>
           <p class="clients-intro">
             Most of what I build is internal:
             <strong>custom charts, tools </strong>and
@@ -2172,53 +2265,9 @@
             for teams that have outgrown the usual BI tools.
             Each project starts by working out what the data can answer, and
             where its limits are. The design follows from that.
-            <br />The work is often confidential, but I'm glad to discuss the
+            <br /><br />The work is often confidential, but I'm glad to discuss the
             clients and my role.
           </p>
-          <div class="clients-grid">
-            <div class="client">
-              <div class="client-name">
-                Datastory <span class="client-rel">current role</span>
-              </div>
-              <div class="client-desc">
-                Visualisation lead. I build the chart library behind our
-                data-storytelling platform.
-              </div>
-            </div>
-            <div class="client">
-              <div class="client-name">Omny</div>
-              <div class="client-desc">
-                Network visualisation of industrial security zones, replacing
-                spreadsheet audits.
-              </div>
-            </div>
-            <div class="client">
-              <div class="client-name">Spotify</div>
-              <div class="client-desc">
-                Visual financial analytics tools used across Spotify Finance.
-              </div>
-            </div>
-            <div class="client">
-              <div class="client-name">Aftonbladet</div>
-              <div class="client-desc">
-                Visualisations, maps, election tools, long-form data journalism.
-                Inside the newsroom.
-              </div>
-            </div>
-            <div class="client">
-              <div class="client-name">Capgemini &amp; Consid</div>
-              <div class="client-desc">
-                Systems for Swedish government agencies, embedded in client
-                teams.
-              </div>
-            </div>
-            <div class="client">
-              <div class="client-name">United Nations</div>
-              <div class="client-desc">
-                Data-transparency and knowledge-management systems for UNOPS.
-              </div>
-            </div>
-          </div>
         </section>
 
         <section class="section" id="work">
@@ -2300,7 +2349,7 @@
                   <h3 class="ttl">Datastory Visualisation Library</h3>
                 </div>
                 <div class="piece-meta">
-                  Datastory, current role, AI, configuration language
+                  Datastory, AI, configuration language
                 </div>
                 <p class="piece-body">
                   The visualisation library behind Datastory's storytelling
@@ -2398,7 +2447,7 @@
           </article>
 
           <article class="piece">
-            <div class="comp sc-right">
+            <div class="comp text-only">
               <div class="txt">
                 <div class="head">
                   <span class="sq" aria-hidden="true"></span
@@ -2421,33 +2470,6 @@
                   <span>Svelte, D3, custom tree layout</span>
                 </div>
               </div>
-              <div class="showcase">
-                <div class="main figunit">
-                  <div class="preview-confidential">
-                    <div class="img contain on-dark preview-muted">
-                      <img
-                        src="assets/omny.png"
-                        alt="Infrastructure Security Map, Zones and Conduits diagram showing assets segmented into security zones"
-                        width="2340"
-                        height="1606"
-                        loading="lazy"
-                        class="no-lightbox"
-                      />
-                    </div>
-                    <div class="withheld withheld-overlay">
-                      <span class="wl">Confidential</span>
-                      <span class="wn"
-                        >Client work under NDA. Abstracted walkthrough of the
-                        layout strategy and interaction design available on a
-                        call.</span
-                      >
-                    </div>
-                  </div>
-                  <div class="figcap">
-                    zones and conduits, infrastructure security map
-                  </div>
-                </div>
-              </div>
             </div>
           </article>
 
@@ -2455,7 +2477,7 @@
             <div class="also-grid">
               <article class="also-row">
                 <div
-                  class="img"
+                  class="img fill wide"
                   style="--bg: url(assets/ungamordare.png)"
                   role="img"
                   aria-label="Unga Mördare, force-directed investigation showing 58 convicted teenage murderers"
@@ -2488,7 +2510,7 @@
               </article>
               <article class="also-row">
                 <div
-                  class="img"
+                  class="img fill wide"
                   style="--bg: url(assets/desomkom.png)"
                   role="img"
                   aria-label="De Som Kom, welfare and integration statistics for 2015 refugees"
@@ -2525,7 +2547,7 @@
             <div class="thumb-grid">
               <div class="thumb-item">
                 <div
-                  class="thumb-img"
+                  class="thumb-img fill"
                   style="--bg: url(assets/valkompass-result.webp)"
                   role="img"
                   aria-label="Valkompass result, the user placed among the Swedish parties on a left–right and EU-positive–EU-sceptical map"
@@ -2569,7 +2591,7 @@
               </div>
               <div class="thumb-item">
                 <div
-                  class="thumb-img"
+                  class="thumb-img fill"
                   style="--bg: url(assets/gretatracker.png)"
                   role="img"
                   aria-label="Greta Thunberg Atlantic crossing, live position tracker"

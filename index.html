@@ -1225,6 +1225,54 @@
         }
       }
 
+      /* Personal galleries */
+      .personal-grid .also-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--sp-inset) 20px;
+      }
+      .personal-grid .also-row .img {
+        aspect-ratio: 4 / 3;
+      }
+      .personal-grid .also-row .img::before {
+        inset: 10px;
+      }
+      .personal-grid .also-row .img.fill::before {
+        inset: 0;
+      }
+      .personal-grid .also-info {
+        margin-top: 8px;
+      }
+      .personal-grid .also-info .also-title {
+        font-family: var(--narrow);
+        font-size: var(--fs-md);
+        font-weight: 600;
+        letter-spacing: 0;
+        line-height: var(--lh-tight);
+      }
+      .personal-grid .also-info .also-meta {
+        font-size: var(--fs-xs);
+        margin-top: 4px;
+      }
+      .personal-grid .also-info .also-desc {
+        font-size: var(--fs-sm);
+        margin-top: 6px;
+      }
+      .personal-grid .also-link {
+        font-size: var(--fs-xs);
+        margin-top: 6px;
+      }
+      @media (max-width: 1100px) {
+        .personal-grid .also-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 860px) {
+        .personal-grid .also-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: var(--sp-row) 12px;
+        }
+      }
+
       /* Thumbnail strip */
       .thumb-strip {
         margin-top: var(--sp-block);
@@ -1287,6 +1335,13 @@
         text-transform: uppercase;
         letter-spacing: var(--ls-mono);
         margin-top: 4px;
+      }
+      .thumb-item .thumb-desc {
+        font-family: var(--narrow);
+        font-size: var(--fs-sm);
+        line-height: var(--lh-body);
+        color: var(--text);
+        margin: 6px 0 0;
       }
       @media (max-width: 860px) {
         .thumb-grid {
@@ -1847,9 +1902,8 @@
               </h1>
               <p class="hero-role">
                 Custom-built interactive tools and visual explainers for
-                newsrooms, NGOs, and research teams. I step in where a simple
-                prompt session fails, when charts have to be right and not just
-                look right.
+                newsrooms, NGOs, and research teams. Charts that have to be
+                right, not just look right.
               </p>
               <p class="hero-avail">
                 Viz lead at Datastory. Available for fixed-scope freelance
@@ -1897,8 +1951,7 @@
             Most of what I build is internal:
             <strong>custom charts, tools </strong>and
             <strong>data interfaces</strong>
-            for teams that have outgrown the usual BI tools and a quick
-            prompt.
+            for teams that have outgrown the usual BI tools.
             Each project starts by working out what the data can answer, and
             where its limits are. The design follows from that.
             <br />The work is often confidential, but I'm glad to discuss the
@@ -2072,36 +2125,7 @@
           </article>
 
           <article class="piece">
-            <div class="comp sc-right vt-right">
-              <div class="vhead-col vhead-anchor">
-                <span class="sq" aria-hidden="true"></span
-                ><span class="num">03</span>
-                <h3 class="ttl">Anomaly Front Page</h3>
-              </div>
-              <div class="txt">
-                <div class="piece-meta">
-                  Spotify · product · with data science
-                </div>
-                <p class="piece-body">
-                  The anomalies that matter were buried in
-                  <strong>terabytes</strong> of time-series data. Detection ran
-                  across thousands of metrics, but the output was a wall of
-                  charts where a 10% drop in monthly active users was easily
-                  missed.<br /><br />
-                  I structured the monitoring tool like a news front page.
-                  Auto-generated text turns detected outliers into
-                  <strong>ranked, readable stories</strong>, each with a
-                  headline, a date, the metric, and a relevant chart. Each story
-                  linked to a
-                  <strong>detailed root-cause analysis view</strong
-                  >.<br /><br />
-                  What used to take hours of scanning dashboards now takes about
-                  as long as reading a headline.
-                </p>
-                <div class="piece-foot">
-                  <span>Next.js · React · D3</span>
-                </div>
-              </div>
+            <div class="comp sc-right flip">
               <div class="showcase">
                 <div class="main figunit">
                   <div class="preview-confidential">
@@ -2125,6 +2149,35 @@
                     </div>
                   </div>
                   <div class="figcap">anomaly front page · preview</div>
+                </div>
+              </div>
+              <div class="txt">
+                <div class="head">
+                  <span class="sq" aria-hidden="true"></span
+                  ><span class="num">03</span>
+                  <h3 class="ttl">Anomaly Front Page</h3>
+                </div>
+                <div class="piece-meta">
+                  Spotify · product · with data science
+                </div>
+                <p class="piece-body">
+                  The anomalies that matter were buried in
+                  <strong>terabytes</strong> of time-series data. Detection ran
+                  across thousands of metrics, but the output was a wall of
+                  charts where a 10% drop in monthly active users was easily
+                  missed.<br /><br />
+                  I structured the monitoring tool like a news front page.
+                  Auto-generated text turns detected outliers into
+                  <strong>ranked, readable stories</strong>, each with a
+                  headline, a date, the metric, and a relevant chart. Each story
+                  linked to a
+                  <strong>detailed root-cause analysis view</strong
+                  >.<br /><br />
+                  What used to take hours of scanning dashboards now takes about
+                  as long as reading a headline.
+                </p>
+                <div class="piece-foot">
+                  <span>Next.js · React · D3</span>
                 </div>
               </div>
             </div>
@@ -2259,17 +2312,27 @@
               <div class="thumb-item">
                 <div
                   class="thumb-img"
-                  style="--bg: url(assets/electioncompass.png)"
+                  style="--bg: url(assets/valkompass-result.webp)"
                   role="img"
-                  aria-label="Valkompass, Swedish election party matcher"
-                  data-src="assets/electioncompass.png"
+                  aria-label="Valkompass result, the user placed among the Swedish parties on a left–right and EU-positive–EU-sceptical map"
+                  data-src="assets/valkompass-result.webp"
                 ></div>
+                <span
+                  hidden
+                  role="img"
+                  aria-label="Valkompass result, how well the user matches each party, as waffle charts"
+                  data-src="assets/electioncompass.png"
+                ></span>
                 <span class="thumb-num">07</span>
                 <h3 class="thumb-title">Valkompass</h3>
                 <div class="thumb-meta">
-                  Aftonbladet · election party matcher built with Göteborg
-                  University
+                  Aftonbladet · election compass · with Göteborg University
                 </div>
+                <p class="thumb-desc">
+                  The results view for Aftonbladet's election compasses, for
+                  the Swedish national and EU elections. It shows where you sit
+                  in the political landscape and which parties you match best.
+                </p>
               </div>
               <div class="thumb-item">
                 <div
@@ -2282,8 +2345,13 @@
                 <span class="thumb-num">08</span>
                 <h3 class="thumb-title">Skräp i Gamla Stan</h3>
                 <div class="thumb-meta">
-                  Aftonbladet · 3D volume visualisation of Stockholm's waste
+                  Aftonbladet · 3D animation · environment
                 </div>
+                <p class="thumb-desc">
+                  A 3D model of Gamla stan that fills up month by month, so a
+                  year of plastic waste is measured in streets, not square
+                  metres.
+                </p>
               </div>
               <div class="thumb-item">
                 <div
@@ -2296,9 +2364,13 @@
                 <span class="thumb-num">09</span>
                 <h3 class="thumb-title">Atlantic Crossing Tracker</h3>
                 <div class="thumb-meta">
-                  Aftonbladet · real-time position tracker for Thunberg's 2019
-                  Atlantic crossing
+                  Aftonbladet · live map · 2019
                 </div>
+                <p class="thumb-desc">
+                  Greta Thunberg's sail from Plymouth to New York, followed
+                  live with the boat's position, speed, heading and distance
+                  covered.
+                </p>
               </div>
             </div>
           </div>
@@ -2317,7 +2389,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">10</span>
                     <h3 class="also-title">World Energy in Watercolour</h3>
                   </div>
                   <div class="also-meta">Personal · generative · WebGL · D3</div>
@@ -2337,7 +2408,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">11</span>
                     <h3 class="also-title">Board Game Taxonomy</h3>
                   </div>
                   <div class="also-meta">Personal · data study · D3 · Observable</div>
@@ -2357,7 +2427,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">12</span>
                     <h3 class="also-title">Network Explorer</h3>
                   </div>
                   <div class="also-meta">Personal · D3 · component</div>
@@ -2377,7 +2446,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">13</span>
                     <h3 class="also-title">Stockholm New Builds</h3>
                   </div>
                   <div class="also-meta">Personal · 3D geospatial · Three.js · Svelte</div>
@@ -2397,7 +2465,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">14</span>
                     <h3 class="also-title">Democracy in Europe</h3>
                   </div>
                   <div class="also-meta">Personal · V-Dem · Svelte · D3</div>
@@ -2418,7 +2485,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">15</span>
                     <h3 class="also-title">Erosion of European Democracy</h3>
                   </div>
                   <div class="also-meta">Personal · explained.media · V-Dem · Observable · 2024</div>
@@ -2438,7 +2504,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">16</span>
                     <h3 class="also-title">Europe's Democratic Backsliding</h3>
                   </div>
                   <div class="also-meta">Personal · explained.media · V-Dem · Observable · 2024</div>
@@ -2458,7 +2523,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">17</span>
                     <h3 class="also-title">Disputed Borders</h3>
                   </div>
                   <div class="also-meta">Personal · explained.media · cartography · D3 · Observable</div>
@@ -2478,7 +2542,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">18</span>
                     <h3 class="also-title">Where Is the Money Missing?</h3>
                   </div>
                   <div class="also-meta">Personal · humanitarian · OCHA · INFORM</div>
@@ -2501,7 +2564,6 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">19</span>
                     <h3 class="also-title">Who Wrote to Whom</h3>
                   </div>
                   <div class="also-meta">Personal · Riksarkivet · network · in progress</div>
@@ -2674,7 +2736,7 @@
             <div class="about-body">
               <p>
                 Hi, I'm Patrick. I freelance on the projects
-                <strong>a dashboard or a quick prompt can't finish</strong>.
+                <strong>a dashboard can't finish</strong>.
               </p>
               <p>
                 Today I'm visualisation lead at Datastory, building the charting

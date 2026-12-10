@@ -8,7 +8,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23e84d88'/><text x='16' y='22.5' font-family='system-ui,-apple-system,sans-serif' font-size='18' font-weight='800' fill='%23fff' text-anchor='middle' letter-spacing='-1'>pw</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23e2216a'/><text x='16' y='22.5' font-family='system-ui,-apple-system,sans-serif' font-size='18' font-weight='800' fill='%23fff' text-anchor='middle' letter-spacing='-1'>pw</text></svg>"
     />
     <meta
       name="description"
@@ -68,7 +68,7 @@
       :root {
         /* Colour: one pink accent on white */
         --paper: #ffffff;
-        --red: #e84d88; /* the pink behind "readable." */
+        --red: #e2216a;
         --ink: #111111;
         --text: #333333;
         --muted: #555555;
@@ -637,6 +637,9 @@
         margin-top: 0;
         padding-top: 48px;
       }
+      #work > .also-built + .piece {
+        margin-top: var(--sp-block);
+      }
       #work > .piece + .piece::before,
       #work > .piece + .also-built::before {
         display: none;
@@ -765,15 +768,29 @@
         isolation: isolate;
         padding: 10px 0 14px;
         margin-bottom: 4px;
+        /* one square for every project. The title is pushed down so
+           the square's bottom edge falls in the gap between its first
+           and second line (Newsreader: tails reach 0.26em below the
+           baseline, tops 0.72em above it), so the white knockout only
+           ever splits letters side to side */
+        --sq: 88px;
+        --sq-top: -4px;
+        --sq-side: -10px;
+        --ttl-fs: var(--fs-display-md);
+        --ttl-lh: 1.15;
+        --ttl-top: calc(
+          var(--sq-top) + var(--sq) - (var(--ttl-lh) + 0.01) *
+            var(--ttl-fs)
+        );
       }
       .head .sq {
         position: absolute;
-        width: 88px;
-        height: 88px;
+        width: var(--sq);
+        height: var(--sq);
         background: var(--red-block);
         z-index: 0;
-        top: -4px;
-        left: -10px;
+        top: var(--sq-top);
+        left: var(--sq-side);
       }
       .head .num {
         position: relative;
@@ -783,20 +800,33 @@
         font-size: var(--fs-sm);
         font-weight: 600;
         letter-spacing: var(--ls-label);
+        line-height: 18px;
         color: var(--paper);
-        margin-bottom: 8px;
+        /* head padding 10 + this line 18 + gap = where the title starts */
+        margin-bottom: calc(var(--ttl-top) - 28px);
+        transform: translateX(var(--num-x, 0px));
       }
       .head .ttl {
         position: relative;
         z-index: 1;
         display: block;
-        font-size: var(--fs-display-md);
+        font-size: var(--ttl-fs);
         font-weight: 800;
         letter-spacing: -1px;
-        line-height: 1.05;
+        line-height: var(--ttl-lh);
         color: var(--ink);
         margin: 0;
         max-width: 12em;
+        /* knockout: white where the letters cross the square, ink
+           elsewhere */
+        background:
+          linear-gradient(var(--paper), var(--paper)) no-repeat
+            left var(--sq-side) top calc(var(--sq-top) - var(--ttl-top)) /
+            var(--sq) var(--sq),
+          var(--ink);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
 
       .vhead-col {
@@ -1101,7 +1131,16 @@
       }
       .comp.flip .head .sq {
         left: auto;
-        right: -10px;
+        right: var(--sq-side);
+      }
+      /* the part of a title on the pink square, set by the script */
+      .k-on {
+        -webkit-text-fill-color: var(--paper);
+      }
+      .comp.flip .head .ttl {
+        background-position:
+          right var(--sq-side) top calc(var(--sq-top) - var(--ttl-top)),
+          0 0;
       }
       .comp.vt-left {
         grid-template-columns: auto minmax(0, 1.72fr) minmax(280px, 1fr);
@@ -1248,7 +1287,12 @@
         text-transform: uppercase;
         color: var(--red);
       }
-      #work > .work-group + .also-built {
+      /* opens its own section, so no extra space or rule above */
+      #personal > .work-group {
+        margin-top: 0;
+      }
+      #work > .work-group + .also-built,
+      #personal > .work-group + .also-built {
         margin-top: 32px;
       }
       .work-subgroup {
@@ -1397,7 +1441,7 @@
           margin-bottom: 4px;
           opacity: 0.8;
           background: no-repeat center / contain
-            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 20'%3E%3Cpath d='M40 16 C28 18 14 14 4 4 M4 4 l1 7 M4 4 l7 1' fill='none' stroke='%23e84d88' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 20'%3E%3Cpath d='M40 16 C28 18 14 14 4 4 M4 4 l1 7 M4 4 l7 1' fill='none' stroke='%23e2216a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
         }
         .margin-note.left::before {
           margin-left: auto;
@@ -1674,18 +1718,30 @@
         font-weight: 800;
         letter-spacing: -2px;
         position: relative;
-        isolation: isolate;
         display: inline-block;
+        /* no stacking context of its own, so the square below is painted
+           under the letters, not over them. knockout: white where the letters cross the square below.
+           The square is taller than the letters, so it only ever splits
+           them side to side */
+        background:
+          linear-gradient(var(--paper), var(--paper)) no-repeat left -0.2em
+            top calc(50% - 0.25em) / var(--k-w, 1.5em) 1.5em,
+          var(--ink);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
       .contact h2::before {
         content: "";
         position: absolute;
         z-index: -1;
         background: var(--red-block);
-        width: 1.1em;
-        height: 1.1em;
+        width: var(--k-w, 1.5em);
+        height: 1.5em;
         left: -0.2em;
-        top: 50%;
+        /* centred on the capitals, not on the line box, which has
+           room for tails below */
+        top: calc(50% - 0.25em);
         transform: translateY(-50%);
       }
       .contact h2 em {
@@ -1706,6 +1762,31 @@
       }
       .contact-links a:hover {
         border-color: var(--red);
+        color: var(--red);
+      }
+      /* the address itself is the main way to get in touch */
+      .contact-links {
+        display: grid;
+        /* the spare width goes to an empty first column, so the small
+           links sit together at the right under the address */
+        grid-template-columns: 1fr repeat(3, auto);
+        justify-items: end;
+        row-gap: var(--sp-element);
+      }
+      .contact-links a:nth-child(2) {
+        grid-column: 2;
+      }
+      .contact-links .contact-email {
+        grid-column: 1 / -1;
+        border-bottom: 0;
+        font-family: var(--narrow);
+        font-size: clamp(20px, 2.4vw, 28px);
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .contact-links .contact-email::after {
+        content: " →";
         color: var(--red);
       }
       @media (max-width: 860px) {
@@ -1975,8 +2056,14 @@
         }
         .comp.flip .head .sq,
         .piece:nth-of-type(even) .head .sq {
-          left: -10px;
+          left: var(--sq-side);
           right: auto;
+        }
+        .comp.flip .head .ttl,
+        .piece:nth-of-type(even) .head .ttl {
+          background-position:
+            left var(--sq-side) top calc(var(--sq-top) - var(--ttl-top)),
+            0 0;
         }
         .piece:nth-of-type(even) .vhead-col {
           justify-content: flex-start;
@@ -1988,10 +2075,12 @@
         }
 
         .head .ttl {
-          font-size: var(--fs-display-compact);
           max-width: none;
         }
-        .head .sq,
+        .head {
+          --sq: 72px;
+          --ttl-fs: var(--fs-display-compact);
+        }
         .vhead-col .sq {
           width: 72px;
           height: 72px;
@@ -2031,7 +2120,12 @@
         .contact-links {
           align-self: flex-start;
           flex-wrap: wrap;
+          grid-template-columns: repeat(3, auto) 1fr;
+          justify-items: start;
           gap: 16px;
+        }
+        .contact-links a:nth-child(2) {
+          grid-column: 1;
         }
       }
       @media (max-width: 560px) {
@@ -2461,40 +2555,6 @@
             </div>
           </article>
 
-          <article class="piece">
-            <div class="comp sc-right no-pic">
-              <div class="txt">
-                <div class="head">
-                  <span class="sq" aria-hidden="true"></span
-                  ><span class="num">04</span>
-                  <h3 class="ttl">Infrastructure Security Map</h3>
-                </div>
-                <div class="piece-meta">Omny</div>
-              </div>
-              <div class="txt">
-                <p class="piece-body">
-                  Industrial networks are segmented into zones for safety, but
-                  most teams audit that segmentation in spreadsheets and PDF
-                  reports. The
-                  <strong>Zones and Conduits</strong> diagram inside Omny's
-                  platform turns it into a live, interactive map where assets
-                  are automatically categorised and their communication pathways
-                  visualised against the ISA/IEC 62443 standard. A
-                  <strong>custom tree layout</strong> nests multiple asset
-                  levels inside zones.
-                </p>
-                <p class="nda-note">
-                  <span class="nda-label">Confidential</span>
-                  Client work under NDA, so I can't show the map here. Happy to
-                  walk through the layout and interaction design on a call.
-                </p>
-                <div class="piece-foot">
-                  <span>Svelte, D3, custom tree layout</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
           <div class="also-built">
             <div class="also-grid">
               <article class="also-row">
@@ -2507,7 +2567,7 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">05</span>
+                    <span class="also-num">04</span>
                     <h3 class="also-title">Unga Mördare</h3>
                   </div>
                   <div class="also-meta">
@@ -2540,7 +2600,7 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <span class="also-num">06</span>
+                    <span class="also-num">05</span>
                     <h3 class="also-title">De Som Kom 2015</h3>
                   </div>
                   <div class="also-meta">
@@ -2564,6 +2624,40 @@
               </article>
             </div>
           </div>
+
+          <article class="piece">
+            <div class="comp sc-right no-pic">
+              <div class="txt">
+                <div class="head">
+                  <span class="sq" aria-hidden="true"></span
+                  ><span class="num">06</span>
+                  <h3 class="ttl">Infrastructure Security Map</h3>
+                </div>
+                <div class="piece-meta">Omny</div>
+              </div>
+              <div class="txt">
+                <p class="piece-body">
+                  Industrial networks are segmented into zones for safety, but
+                  most teams audit that segmentation in spreadsheets and PDF
+                  reports. The
+                  <strong>Zones and Conduits</strong> diagram inside Omny's
+                  platform turns it into a live, interactive map where assets
+                  are automatically categorised and their communication pathways
+                  visualised against the ISA/IEC 62443 standard. A
+                  <strong>custom tree layout</strong> nests multiple asset
+                  levels inside zones.
+                </p>
+                <p class="nda-note">
+                  <span class="nda-label">Confidential</span>
+                  Client work under NDA, so I can't show the map here. Happy to
+                  walk through the layout and interaction design on a call.
+                </p>
+                <div class="piece-foot">
+                  <span>Svelte, D3, custom tree layout</span>
+                </div>
+              </div>
+            </div>
+          </article>
 
           <div class="thumb-strip">
             <div class="thumb-grid">
@@ -2633,6 +2727,46 @@
             </div>
           </div>
 
+        </section>
+
+        <section class="section">
+          <h2 class="sr-only">Working together</h2>
+          <div class="two-col">
+            <div>
+              <h3>Why clients bring me in</h3>
+              <ul class="checklist" role="list">
+                <li>
+                  Build production-ready interactive tools in React or Svelte,
+                  from concept to launch
+                </li>
+                <li>
+                  Work directly with researchers, journalists, analysts, and
+                  data scientists
+                </li>
+                <li>
+                  Accessible, responsive visualisations that hold up on
+                  low-bandwidth connections
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>How we'd work together</h3>
+              <ul class="checklist" role="list">
+                <li>
+                  Fixed-scope projects, an interactive report, explainer,
+                  dashboard, or exploration tool with a defined deliverable
+                </li>
+                <li>
+                  Short specialist engagements, a design review, a prototype, or
+                  pairing with your team
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="personal">
+          <h2 class="sr-only">Personal projects</h2>
           <h3 class="work-group">Personal projects</h3>
           <div class="also-built personal-grid">
             <h4 class="work-subgroup">Design techniques</h4>
@@ -2835,42 +2969,6 @@
           </div>
         </section>
 
-        <section class="section">
-          <h2 class="sr-only">Working together</h2>
-          <div class="two-col">
-            <div>
-              <h3>Why clients bring me in</h3>
-              <ul class="checklist" role="list">
-                <li>
-                  Build production-ready interactive tools in React or Svelte,
-                  from concept to launch
-                </li>
-                <li>
-                  Work directly with researchers, journalists, analysts, and
-                  data scientists
-                </li>
-                <li>
-                  Accessible, responsive visualisations that hold up on
-                  low-bandwidth connections
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3>How we'd work together</h3>
-              <ul class="checklist" role="list">
-                <li>
-                  Fixed-scope projects, an interactive report, explainer,
-                  dashboard, or exploration tool with a defined deliverable
-                </li>
-                <li>
-                  Short specialist engagements, a design review, a prototype, or
-                  pairing with your team
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
         <section class="section outro">
           <p class="outro-line">
             Working on data that needs to be clear?
@@ -3045,7 +3143,9 @@
         <footer class="contact" id="contact">
           <h2>Let's <em>talk.</em></h2>
           <div class="contact-links">
-            <a href="mailto:patwo.infodesign@proton.me">Email</a>
+            <a class="contact-email" href="mailto:patwo.infodesign@proton.me"
+              >patwo.infodesign@proton.me</a
+            >
             <a
               href="https://www.linkedin.com/in/patrickwojda/"
               target="_blank"
@@ -3287,6 +3387,114 @@
         },
         { passive: true },
       );
+
+      /* the pink squares sit behind the first letters of a title, and
+         those letters turn white. So no letter is split in two, each
+         title is split between two letters: the part on the square and
+         the rest, with a hair of space between them where the square's
+         edge falls. Project squares keep their size and move a few
+         pixels at most; the Let's talk box gets a little wider */
+      const SPLIT = 0.5; // px of space where a word is split
+
+      // every place the first line can be split, as [x, index]
+      function splits(node) {
+        const range = document.createRange();
+        const boxes = [];
+        for (let i = 0; i < node.length; i++) {
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const r = range.getBoundingClientRect();
+          if (boxes.length && Math.abs(r.top - boxes[0].r.top) > 2) break;
+          boxes.push({ ch: node.textContent[i], r });
+        }
+        const out = [];
+        boxes.forEach((b, i) => {
+          if (b.ch === " ") out.push({ x: (b.r.left + b.r.right) / 2, i, space: true });
+          else if (i && boxes[i - 1].ch !== " ")
+            out.push({ x: (boxes[i - 1].r.right + b.r.left) / 2, i, space: false });
+        });
+        return out;
+      }
+      // put the text back as one piece
+      function unsplit(el) {
+        el.querySelectorAll(":scope > .k-part").forEach((p) => p.replaceWith(p.textContent));
+        el.normalize();
+      }
+      // split the first text at index i into two spans; the one on the
+      // square is all white, tails of letters included, so nothing
+      // pokes out past the square's edge in black
+      function splitAt(el, i, firstOnSquare, space) {
+        const node = el.firstChild;
+        const rest = node.splitText(i);
+        const [a, b] = [node, rest].map((n) => {
+          const part = document.createElement("span");
+          part.className = "k-part";
+          part.textContent = n.textContent;
+          n.replaceWith(part);
+          return part;
+        });
+        if (!space) a.style.paddingRight = SPLIT + "px";
+        (firstOnSquare ? a : b).classList.add("k-on");
+      }
+
+      function snapSquares() {
+        document.querySelectorAll(".head").forEach((head) => {
+          const ttl = head.querySelector(".ttl");
+          head.style.removeProperty("--sq-side");
+          head.style.removeProperty("--num-x");
+          ttl.style.paddingLeft = ttl.style.paddingRight = "";
+          unsplit(ttl);
+          const sq = head.querySelector(".sq").getBoundingClientRect();
+          const box = head.getBoundingClientRect();
+          const onLeft = sq.left - box.left < box.width / 2;
+          const edge = onLeft ? sq.right : sq.left;
+          // measured inward, from the square's outer side into the title.
+          // The square may move only a few pixels (any further and it
+          // leaves the page or cuts the first letter); the rest of the
+          // way, the title moves inward
+          const dir = onLeft ? 1 : -1;
+          let best = null;
+          for (const c of splits(ttl.firstChild)) {
+            // the added space pushes the split half its width inward
+            const need = (c.x - edge) * dir + (c.space ? 0 : SPLIT / 2);
+            if (need > 4) continue;
+            const move = Math.max(-6, need);
+            const text = move - need;
+            if (!best || text < best.text || (text === best.text && Math.abs(need) < Math.abs(best.need)))
+              best = { c, need, move, text };
+          }
+          if (!best) return;
+          splitAt(ttl, best.c.i, onLeft, best.c.space);
+          const side = parseFloat(getComputedStyle(head).getPropertyValue("--sq-side"));
+          head.style.setProperty("--sq-side", side + best.move + "px");
+          // the number travels with its square
+          head.style.setProperty("--num-x", best.move * dir + "px");
+          ttl.style[onLeft ? "paddingLeft" : "paddingRight"] = best.text + "px";
+        });
+
+        const talk = document.querySelector(".contact h2");
+        if (talk) {
+          talk.style.removeProperty("--k-w");
+          unsplit(talk);
+          const fs = parseFloat(getComputedStyle(talk).fontSize);
+          const left = talk.getBoundingClientRect().left - 0.2 * fs;
+          const want = left + 1.5 * fs;
+          const c = splits(talk.firstChild)
+            .filter((c) => c.x - left > fs)
+            .reduce((a, c) => (!a || Math.abs(c.x - want) < Math.abs(a.x - want) ? c : a), null);
+          if (c) {
+            splitAt(talk, c.i, true, c.space);
+            const x = c.x + (c.space ? 0 : SPLIT / 2);
+            talk.style.setProperty("--k-w", x - left + "px");
+          }
+        }
+      }
+      document.fonts.ready.then(snapSquares);
+      let snapTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(snapTimer);
+        snapTimer = setTimeout(snapSquares, 100);
+      });
     </script>
   </body>
 </html>

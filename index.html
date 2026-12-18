@@ -270,6 +270,17 @@
         outline: 2px solid var(--red);
         outline-offset: 3px;
       }
+      /* Images that open in the lightbox take keyboard focus. Ring the
+         card they sit in, not the picture, which can be smaller than its
+         card and is clipped by it */
+      .img img:focus-visible {
+        outline: none;
+      }
+      .img:has(> img:focus-visible),
+      [data-src]:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 3px;
+      }
       /* Hero */
       /* Hero: one grid. Row 1 is the intro text, row 2 the facts. The
          portrait sits in row 1 behind the text, so its height always runs
@@ -425,6 +436,19 @@
       }
       #contact {
         scroll-margin-top: var(--sp-topbar);
+      }
+      /* Large serif landmarks for the main sections, under a thin rule,
+         so the long page has places to stop */
+      .section-title {
+        font-family: var(--disp);
+        font-size: clamp(40px, 6vw, 72px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -1.5px;
+        color: var(--ink);
+        padding-top: var(--sp-element);
+        border-top: 1px solid var(--ink);
+        margin-bottom: var(--sp-block);
       }
 
       .build-line {
@@ -1086,6 +1110,20 @@
       .comp .img:hover img {
         transform: scale(1.03);
       }
+      /* Hover: the frame lifts a little, so it is clear what opens larger */
+      .comp .img:not(.preview-muted),
+      .also-row .img,
+      .thumb-item .thumb-img {
+        transition:
+          transform var(--duration-normal) var(--ease-out),
+          box-shadow var(--duration-normal) var(--ease-out);
+      }
+      .comp .img:not(.preview-muted):hover,
+      .also-row .img:hover,
+      .thumb-item .thumb-img:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      }
       .comp .img:hover img.no-lightbox {
         transform: none;
       }
@@ -1127,6 +1165,21 @@
       }
       .piece-meta + .piece-body {
         margin-top: 14px;
+      }
+      /* the project's result in one line, for readers who only skim */
+      .piece-lede {
+        font-size: var(--fs-lg);
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.3px;
+        color: var(--ink);
+        max-width: 30ch;
+      }
+      .piece-meta + .piece-lede {
+        margin-top: 14px;
+      }
+      .piece-lede + .piece-body {
+        margin-top: 12px;
       }
       .comp.sc-left,
       .comp.sc-right {
@@ -1352,12 +1405,7 @@
         text-transform: uppercase;
         color: var(--red);
       }
-      /* opens its own section, so no extra space or rule above */
-      #personal > .work-group {
-        margin-top: 0;
-      }
-      #work > .work-group + .also-built,
-      #personal > .work-group + .also-built {
+      #work > .work-group + .also-built {
         margin-top: 32px;
       }
       .work-subgroup {
@@ -1696,6 +1744,8 @@
         font-size: var(--fs-display-sm);
         line-height: var(--lh-body);
         max-width: 30em;
+        /* no last word left alone on its own line */
+        text-wrap: balance;
       }
       .outro-line a {
         color: var(--red);
@@ -1733,10 +1783,13 @@
       .about-body p {
         margin-bottom: 14px;
       }
+      /* one underline only: text-decoration, never a border as well,
+         so hovering cannot stack a second line under the first */
       .about-body a {
         color: var(--red);
-        text-decoration: none;
-        border-bottom: 1px solid var(--red);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
       }
       .about-body strong {
         color: var(--ink);
@@ -2235,6 +2288,12 @@
         .also-row .img:hover::before {
           transform: none;
         }
+        .comp .img:hover,
+        .also-row .img:hover,
+        .thumb-item .thumb-img:hover {
+          transform: none;
+          box-shadow: none;
+        }
         body {
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
@@ -2244,12 +2303,19 @@
         html {
           scroll-behavior: auto;
         }
+        .comp .img,
         .comp .img img,
         .also-row .img,
         .thumb-item .thumb-img,
         .piece-foot a,
         .also-link a {
           transition: none !important;
+        }
+        /* the frame does not move */
+        .comp .img:hover,
+        .also-row .img:hover,
+        .thumb-item .thumb-img:hover {
+          transform: none;
         }
         .topbar,
         .topbar .mark,
@@ -2337,15 +2403,14 @@
                 Data visualisation design engineer
               </p>
               <h1>
-                Complex data<br /> made <span
+                Charts that have<br /> to be <span
                   class="blk"
-                  >readable.</span
+                  >right.</span
                 >
               </h1>
               <p class="hero-role">
-                I design and build charts, and the tools behind them, for
-                products, NGOs, newsrooms and research. Charts that have
-                to be right, not just look right.
+                I design and build data visualisations, and the tools behind
+                them, for products, NGOs, newsrooms and research.
               </p>
               <p class="hero-avail">
                 Available for fixed-scope freelance projects.
@@ -2447,7 +2512,7 @@
         </section>
 
         <section class="section" id="work">
-          <h2 class="sr-only">Selected work</h2>
+          <h2 class="section-title">Selected work</h2>
           <article class="piece">
             <div class="comp sc-right flip">
               <div class="showcase">
@@ -2494,6 +2559,7 @@
                 <div class="piece-meta">
                   public health, Aftonbladet, crisis communication, public
                 </div>
+                <p class="piece-lede">More readers than any article Aftonbladet ran during the pandemic.</p>
                 <p class="piece-body">
                   Aftonbladet's COVID dashboard, maintained across the full arc
                   of the pandemic. As the public
@@ -2527,16 +2593,17 @@
                 <div class="piece-meta">
                   Datastory, AI, configuration language
                 </div>
+                <p class="piece-lede">A chart engine that lets AI make charts that hold up on real data.</p>
                 <p class="piece-body">
                   The visualisation library behind Datastory's storytelling
                   platform. It's driven by AI, so a large part of the work is a
                   <strong>configuration language</strong> that lets AI create
                   charts that are repeatable and <strong>on-brand</strong>, and
                   that hold up on real data.<br /><br />
-                  One engine, many voices. Ten chart types so far, with log
-                  scales, lanes, image markers, animation, highlights and
-                  automatic labels, in light, editorial serif and dark
-                  themes.
+                  One engine, many voices. I gave AI agents the library, open
+                  data and one brief: find a story worth telling and give it a
+                  look of its own. Nine of them are here, and I
+                  <strong>rechecked every number</strong> before keeping one.
                 </p>
                 <div class="piece-foot">
                   <a href="treemap-fairness.html">Case study on making treemaps fair(er) →</a>
@@ -2546,15 +2613,15 @@
                 <div class="main figunit">
                   <div class="img contain on-paper">
                     <img
-                      src="assets/chartlibrary-grid.jpg"
-                      alt="Ten charts from the Datastory library with real data, in light, editorial serif and dark themes: a bubble scatter, flag markers in a beeswarm, life expectancy lines, stacked columns, a two-level treemap of CO2 emissions, a donut, ranked bars, a bar chart race, a beeswarm in lanes and a stacked area"
+                      src="assets/chartlibrary-nine.jpg"
+                      alt="Nine data stories drawn with the Datastory library, each in its own theme: fertility since 1960 as rows of dots sized by population, a treemap of China's share of world CO2, a bar chart race of refugee origins, women in parliament since 1945, a donut of refugee hosts by income group, a wealth and health bubble chart, AIDS and life expectancy in southern Africa, Sweden's electricity mix and Swedish school grades against intake"
                       width="1800"
-                      height="1574"
+                      height="1134"
                       loading="lazy"
                     />
                   </div>
                   <div class="figcap">
-                    ten charts from the library, real data, three themes
+                    nine stories, one chart library
                   </div>
                 </div>
               </div>
@@ -2597,6 +2664,7 @@
                 <div class="piece-meta">
                   Spotify, product, with data science
                 </div>
+                <p class="piece-lede">From hours of scanning dashboards to reading a headline.</p>
                 <p class="piece-body">
                   The anomalies that matter were buried in
                   <strong>terabytes</strong> of time-series data. Detection ran
@@ -2631,6 +2699,7 @@
                 <div class="piece-meta">
                   Aftonbladet, investigation, data journalism
                 </div>
+                <p class="piece-lede">58 teenagers, one dot each, and the patterns behind them.</p>
                 <p class="piece-body">
                   58 teenagers convicted of murder in Sweden, small enough
                   that every case could get a <strong>hand-drawn dot</strong>.
@@ -2772,7 +2841,7 @@
         </section>
 
         <section class="section">
-          <h2 class="sr-only">Working together</h2>
+          <h2 class="section-title">Working together</h2>
           <div class="two-col">
             <div>
               <h3>Why clients bring me in</h3>
@@ -2808,8 +2877,7 @@
         </section>
 
         <section class="section" id="personal">
-          <h2 class="sr-only">Personal projects</h2>
-          <h3 class="work-group">Personal projects</h3>
+          <h2 class="section-title">Personal projects</h2>
           <div class="also-built personal-grid">
             <h4 class="work-subgroup">Design techniques</h4>
             <div class="also-grid">
@@ -2998,7 +3066,7 @@
                 ></div>
                 <div class="also-info">
                   <div class="also-head">
-                    <h3 class="also-title">Who Wrote to Whom</h3>
+                    <h3 class="also-title">Medieval Sweden's Letter Network</h3>
                   </div>
                   <div class="also-meta">Personal, Riksarkivet, network, in progress</div>
                   <div class="also-desc">Who wrote to whom in medieval Sweden, 1165–1527. Each dot is one of 4,044 letters from the National Archives' register, red where it was sent and black where it was received.</div>
@@ -3007,19 +3075,36 @@
                   </div>
                 </div>
               </article>
+              <article class="also-row">
+                <div
+                  class="img fill"
+                  style="--bg: url(assets/letters-atlas-crop.jpg)"
+                  role="img"
+                  aria-label="Three atlas plates of Scandinavia and the Baltic, where Sweden's medieval documents were written: before the Kalmar Union, during it from 1397 to 1523, and under Gustav Vasa, with red shading where most were written"
+                  data-src="assets/letters-atlas-plates.jpg"
+                ></div>
+                <div class="also-info">
+                  <div class="also-head">
+                    <h3 class="also-title">Medieval Sweden's Documents, Mapped</h3>
+                  </div>
+                  <div class="also-meta">Personal, Riksarkivet, cartography, in progress</div>
+                  <div class="also-desc">Where medieval Sweden's documents were written, as three atlas plates: before, during and after the Kalmar Union. Red marks the places of writing, so you can watch the realm's centre shift.</div>
+                </div>
+              </article>
             </div>
           </div>
         </section>
 
         <section class="section outro">
           <p class="outro-line">
-            Working on data that needs to be clear?
-            <a href="mailto:patwo.infodesign@proton.me">Email me</a>
+            Working on data that has to be right?
+            <a href="mailto:patwo.infodesign@proton.me">Tell me a bit about it</a>,
+            or just say hello.
           </p>
         </section>
 
         <section class="section" id="about">
-          <h2 class="sr-only">About</h2>
+          <h2 class="section-title">About</h2>
           <div class="about">
             <div class="about-skills">
               <h3 class="sr-only">Skills</h3>
